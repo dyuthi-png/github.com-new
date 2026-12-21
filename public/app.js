@@ -223,7 +223,7 @@
     $("lgo").disabled = true;
     try {
       const j = await askJson("letter", { text, lang: window.PL_I18N && PL_I18N.lang !== "en" ? PL_I18N.name() : null }); renderLetter(j, text);
-    } catch (e) { out.textContent = ""; out.appendChild(el("div", aiReady() ? FRIENDLY : "The explainer needs Claude, which is not available here. Use the checklist below, or go to Get help.", "notice warn")); }
+    } catch (e) { out.textContent = ""; out.appendChild(el("div", aiReady() ? FRIENDLY : "The explainer needs Claude, which is not available here. Use the checklist below, or go to Help.", "notice warn")); }
     finally { $("lgo").disabled = false; }
   });
   const norm = (s) => String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
