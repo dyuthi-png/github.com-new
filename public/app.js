@@ -26,7 +26,7 @@
   function route() {
     const h = (location.hash || "#home").slice(1); const v = VIEWS.includes(h) ? h : "home";
     VIEWS.forEach((n) => $("v-" + n).classList.toggle("on", n === v));
-    document.querySelectorAll("#nav a").forEach((a) => a.setAttribute("aria-current", a.getAttribute("href") === "#" + v ? "page" : "false"));
+    document.querySelectorAll("#nav a").forEach((a) => a.setAttribute("aria-current", a.getAttribute("href") === "#" + ({ write: "letter", about: "home" }[v] || v) ? "page" : "false"));
     window.scrollTo(0, 0);
   }
   window.addEventListener("hashchange", route);
@@ -133,7 +133,7 @@
   }
   function advance() { qi = nextIndex(qi + 1); if (qi >= QS.length) finish(); else showQ(); }
   $("wiz-back").addEventListener("click", () => { const h = history.pop(); if (!h) return; facts = JSON.parse(h.snapshot); qi = h.qi; subCg = h.subCg; showQ(); });
-  function startWizard() { facts = {}; qi = 0; history = []; subCg = null; $("sign").className = "sign"; $("sign-h").textContent = "Will I keep my Medicaid?"; $("sign-p").textContent = "Answer a few questions. You can say “not sure” to any of them."; showQ(); }
+  function startWizard() { facts = {}; qi = 0; history = []; subCg = null; $("sign").className = "pagehead"; $("sign-h").textContent = "Keep my coverage"; $("sign-p").textContent = "Answer a few questions. You can say “not sure” to any of them."; showQ(); }
   function finish() { $("wiz").classList.add("hide"); run(); }
   $("modeWiz").addEventListener("click", startWizard);
   $("modeSay").addEventListener("click", () => { $("wiz").classList.add("hide"); $("say").classList.remove("hide"); $("story").focus(); });
@@ -361,7 +361,7 @@
     if (!sampleFn && /^https?:$/.test(location.protocol)) {
       try { const r = await fetch("/api/ai"); const j = r.ok ? await r.json() : null; apiOk = !!(j && j.ok); } catch (e) { apiOk = false; }
     }
-    if (aiReady()) $("modeSay").classList.remove("hide"); else $("lno").classList.remove("hide");
+    if (aiReady()) { $("modeSay").classList.remove("hide"); $("modes").classList.remove("hide"); } else { $("lno").classList.remove("hide"); $("lgo").disabled = true; const d = document.querySelector("#v-letter details"); if (d) d.open = true; }
     attachMic($("mic"), $("story")); attachMic($("mic2"), $("ltext")); attachMic($("mic3"), $("wdet"));
   })();
 })();

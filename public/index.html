@@ -6,156 +6,160 @@
 <title>ProofLine</title>
 <meta name="claude:search" content="ProofLine is a plain-language guide for people on Medicaid facing the 2027 work requirements. It checks one question at a time whether you may keep coverage, explains confusing letters, helps write letters and appeals, and keeps a log of calls to doctors who do not answer. It looks like a highway guide sign, green and white with amber warnings, with large type and a text-size button. Also called a Medicaid navigator or benefits helper. Prototype with invented example data.">
 <style>
-/* Plan: highway guide-sign green and white on a cool pale ground; amber means "a person must check"; blue means "we are asking you".
-   Type: system sans at a large size, bold condensed headings; text-size button for low vision. One narrow column.
-   Memorable element: the status sign. Everything else stays quiet. */
 :root{
-  --sign:#0a5c45; --sign-deep:#073f31; --on-sign:#fff;
-  --ink:#16211c; --ink-soft:#46564e; --ground:#eef1ef; --panel:#fff; --line:#c3cec7;
-  --amber:#f2b705; --amber-bg:#fff4cc; --amber-ink:#4a3600;
-  --blue:#1b5ea6; --blue-bg:#e3eefa; --red:#b3261e; --red-bg:#fde8e6; --good-bg:#e1f2ea; --link:#0a5c45;
-  --display:"Arial Narrow","Roboto Condensed","Helvetica Neue",Arial,sans-serif; --body:"Atkinson Hyperlegible",Verdana,"Segoe UI",Arial,sans-serif;
+  --ink:#2a3138; --soft:#5f6a73; --ground:#fbfbfa; --panel:#f1f2f1; --line:#dcdfdd;
+  --blue:#3f5f78; --blue-deep:#2f4a5f; --info-bg:#e9eef2;
+  --amber:#b79b4a; --amber-bg:#f5eedb; --amber-ink:#4d4120;
+  --red:#9a5148; --red-bg:#f3e7e4; --green:#4d7a63; --green-bg:#e7efea;
+  --serif:Georgia,"Times New Roman",serif;
+  --sans:"Segoe UI",system-ui,-apple-system,Roboto,Verdana,sans-serif;
   --fs:18;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --ink:#e8efeb;--ink-soft:#a9b9b0;--ground:#0f1714;--panel:#17231e;--line:#2f4038;--amber-bg:#3a2f08;--amber-ink:#ffe08a;--blue:#7db4f0;--blue-bg:#14283d;--red:#ff9b92;--red-bg:#3d1714;--good-bg:#12302a;--link:#8fd9bd;color-scheme:dark}}
+  --ink:#eaeef2;--soft:#a7b1bd;--ground:#12171d;--panel:#1c242d;--line:#35414d;--blue:#9db8cc;--blue-deep:#bfd2e0;--info-bg:#1d2a35;
+  --amber:#8a7536;--amber-bg:#2f2a17;--amber-ink:#e8dcae;--red:#d49a92;--red-bg:#33201d;--green:#8fb9a2;--green-bg:#1b2b24;color-scheme:dark}}
 html{font-size:calc(var(--fs)*1px);-webkit-text-size-adjust:100%}
-html[data-size="1"]{--fs:22}html[data-size="2"]{--fs:26}
+html[data-size="1"]{--fs:23}html[data-size="2"]{--fs:27}
 *{box-sizing:border-box}
-body{margin:0;background:var(--ground);color:var(--ink);font:400 1rem/1.55 var(--body)}
-h1,h2,h3{font-family:var(--display);line-height:1.12;margin:0;text-wrap:balance}
-a{color:var(--link)}
+body{margin:0;background:var(--ground);color:var(--ink);font:400 1rem/1.6 var(--sans)}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.2;margin:0;text-wrap:balance}
+a{color:var(--blue)}
 button,input,select,textarea{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .hide{display:none!important}
-</style>
-</head>
-<body>
-<style>
-.top{background:var(--sign-deep);color:var(--on-sign)}
-.top-in{max-width:780px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px}
-.mark{font:800 1.5rem/1 var(--display);color:inherit;text-decoration:none}
-.mark i{display:inline-block;width:.5em;height:.5em;background:var(--amber);border-radius:50%;margin-right:.3em}
-.sz{margin-left:auto;background:none;border:2px solid #fff;color:#fff;border-radius:6px;padding:6px 10px;cursor:pointer;font-weight:700}
-nav.tabs{background:var(--sign)}
-.tabs-in{max-width:780px;margin:0 auto;display:flex;overflow-x:auto;scrollbar-width:none}
-.tabs a{flex:0 0 auto;color:#fff;text-decoration:none;padding:13px 14px;font:700 .95rem/1.1 var(--display);border-bottom:5px solid transparent;opacity:.85;white-space:nowrap}
-.tabs a[aria-current="page"]{opacity:1;border-bottom-color:var(--amber)}
-.proto{background:var(--amber);color:#2a2000;text-align:center;font-size:.85rem;padding:4px 8px}
-main{max-width:780px;margin:0 auto;padding:20px 16px 40px}
+b,strong{font-weight:600}
+.top{max-width:720px;margin:0 auto;padding:16px 20px 0;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.mark{font:600 1.4rem/1 var(--serif);color:var(--ink);text-decoration:none}
+.sz{margin-left:auto;background:none;border:0;color:var(--blue);text-decoration:underline;cursor:pointer;font-size:.9rem;padding:6px 0}
+nav.links{max-width:720px;margin:0 auto;padding:6px 20px 0}
+.links-in{display:flex;flex-wrap:wrap;gap:2px 18px;border-bottom:1px solid var(--line);padding-bottom:10px}
+.links a{color:var(--soft);text-decoration:none;font-size:.9rem;padding:4px 0;border-bottom:2px solid transparent}
+.links a:hover{color:var(--ink)}
+.links a[aria-current="page"]{color:var(--ink);font-weight:500;border-bottom-color:var(--blue)}
+main{max-width:720px;margin:0 auto;padding:28px 20px 24px}
 .view{display:none}.view.on{display:block}
-.stack>*+*{margin-top:18px}
-.note{font-size:.85rem;color:var(--ink-soft)}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px}
-.card h2,.card h3{font-size:1.35rem;margin-bottom:8px}
+.stack>*+*{margin-top:22px}
+.note{font-size:.85rem;color:var(--soft)}
+.lead{font-size:1.15rem}
+.pagehead h1,.pagehead h2{font-size:clamp(1.7rem,6vw,2.2rem)}
+.pagehead p{margin:8px 0 0;color:var(--soft)}
+.card{background:var(--panel);border-radius:10px;padding:18px}
+.card h2,.card h3{font-size:1.25rem;margin-bottom:8px}
+.card p{margin:0 0 10px}.card p:last-child{margin-bottom:0}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.btn{border:2px solid var(--sign);background:var(--sign);color:#fff;border-radius:6px;padding:12px 18px;font:700 1rem/1.1 var(--display);cursor:pointer;min-height:48px}
-.btn:hover{background:var(--sign-deep)}
-.btn.ghost{background:transparent;color:var(--link);border-color:var(--link)}
-.btn.small{padding:8px 12px;min-height:40px;font-size:.9rem}
+.btn{border:2px solid var(--blue);background:var(--blue);color:#fff;border-radius:8px;padding:12px 20px;font:500 1rem/1.2 var(--sans);cursor:pointer;min-height:48px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn{color:#142029}}
+.btn:hover{background:var(--blue-deep);border-color:var(--blue-deep)}
+.btn.ghost{background:transparent;color:var(--blue)}
+.btn.ghost:hover{background:var(--info-bg)}
+.btn.big{font-size:1.15rem;padding:16px 26px;min-height:58px}
+.btn.small{padding:8px 14px;min-height:40px;font-size:.9rem}
 .btn[disabled]{opacity:.5;cursor:not-allowed}
-textarea,input[type=number],input[type=text],select{width:100%;border:2px solid var(--line);border-radius:6px;background:var(--panel);padding:10px 12px;min-height:48px}
+textarea,input[type=number],input[type=text],select{width:100%;border:2px solid var(--line);border-radius:8px;background:var(--ground);padding:10px 12px;min-height:48px}
 textarea{min-height:120px;resize:vertical}
-label{font-weight:700;display:block;margin-bottom:4px}
-.sign{background:var(--sign);color:#fff;border-radius:10px;padding:6px}
-.sign-in{border:3px solid #fff;border-radius:6px;padding:16px}
-.sign h1,.sign h2{font-size:clamp(1.7rem,7vw,2.4rem);font-weight:800}
-.sign p{margin:8px 0 0;font-size:1.1rem}
-.sign.amber{background:var(--amber);color:#201800}.sign.amber .sign-in{border-color:#201800}
-.sign.blue{background:var(--blue);color:#fff}
-.sign.red{background:#8f1d17}
-.paths{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-@media (max-width:600px){.paths{grid-template-columns:1fr}}
-.path{display:block;text-decoration:none;color:#fff;background:var(--sign);border-radius:10px;padding:5px}
-.path span{display:block;border:3px solid #fff;border-radius:6px;padding:14px;height:100%}
-.path b{display:block;font:800 1.35rem/1.15 var(--display)}
-.path em{display:block;font-style:normal;margin-top:6px;font-size:.95rem;opacity:.92}
-.path:hover{background:var(--sign-deep)}
-.path.alt{background:#1b4f87}
-.q{border:2px solid var(--blue);background:var(--blue-bg);border-radius:6px;padding:14px}
-.q h2{font-size:1.5rem;margin-bottom:6px}
-.q .hint{margin:0 0 12px;color:var(--ink-soft);font-size:.9rem}
+label{font-weight:500;display:block;margin-bottom:4px}
+.sign{border-left:6px solid var(--green);background:var(--green-bg);border-radius:6px;padding:16px 18px}
+.sign-in{}
+.sign h1,.sign h2{font-size:clamp(1.5rem,6vw,2rem)}
+.sign p{margin:6px 0 0}
+.sign.amber{border-color:var(--amber);background:var(--amber-bg);color:var(--amber-ink)}
+.sign.blue{border-color:var(--blue);background:var(--info-bg)}
+.sign.red{border-color:var(--red);background:var(--red-bg)}
+.start{padding:6px 0 4px}
+.start h1{font-size:clamp(2rem,8vw,2.9rem);margin-bottom:12px}
+.start .lead{margin:0 0 20px;max-width:34em}
+.start .fine{margin:12px 0 0}
+.more h2{font-size:1.15rem;margin:0 0 4px}
+.more a.item{display:block;text-decoration:none;color:var(--ink);padding:14px 0;border-top:1px solid var(--line)}
+.more a.item:last-child{border-bottom:1px solid var(--line)}
+.more a.item b{color:var(--blue);text-decoration:underline;text-underline-offset:3px;font-weight:500}
+.more a.item span{display:block;color:var(--soft);font-size:.92rem;margin-top:2px}
+.more a.item:hover b{color:var(--blue-deep)}
+.q{padding:4px 0}
+.q h2{font-size:1.7rem;margin-bottom:6px}
+.q .hint{margin:0 0 16px;color:var(--soft)}
 .ans{display:flex;gap:10px;flex-wrap:wrap}
-.ans .btn{flex:1 1 130px;min-height:56px}
-.meter{height:12px;border-radius:6px;background:var(--line);overflow:hidden;margin:6px 0 14px}
-.meter i{display:block;height:100%;background:var(--sign);transition:width .25s}
-.bar{height:30px;border-radius:4px;background:var(--line);position:relative;overflow:hidden}
-.bar i{position:absolute;inset:0 auto 0 0;background:var(--sign)}
-.bar span{position:absolute;right:8px;line-height:30px;font:800 .9rem var(--display)}
+.ans .btn{flex:1 1 130px;min-height:58px;font-size:1.05rem}
+.meter{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin:6px 0 22px}
+.meter i{display:block;height:100%;background:var(--blue);transition:width .25s}
+.bar{height:26px;border-radius:13px;background:var(--line);position:relative;overflow:hidden}
+.bar i{position:absolute;inset:0 auto 0 0;background:var(--green)}
+.bar span{position:absolute;right:12px;line-height:26px;font-weight:500;font-size:.85rem}
 .facts{list-style:none;margin:0;padding:0}
-.facts li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:5px 0;font-size:.95rem}
-.facts b{text-align:right}.unk{color:var(--ink-soft);font-weight:400}
-.rule{border-left:6px solid var(--sign);padding:4px 0 4px 12px;margin-top:10px}
-.rule b{display:block}.rule small{display:block;color:var(--ink-soft)}
-.notice{border-radius:6px;padding:12px 14px;font-size:.95rem}
-.notice.warn{background:var(--amber-bg);color:var(--amber-ink);border:2px solid var(--amber)}
-.notice.crisis{background:var(--red-bg);border:2px solid var(--red)}
-.notice.crisis b{font:800 1.2rem var(--display)}
-.steps{margin:8px 0 0;padding-left:1.4em}.steps li{margin:6px 0}
+.facts li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:6px 0;font-size:.95rem}
+.facts b{text-align:right}.unk{color:var(--soft);font-weight:400}
+.rule{border-left:4px solid var(--blue);padding:2px 0 2px 12px;margin-top:12px}
+.rule b{display:block}.rule small{display:block;color:var(--soft)}
+.notice{border-radius:8px;padding:12px 14px;font-size:.95rem}
+.notice.warn{background:var(--amber-bg);color:var(--amber-ink);border-left:6px solid var(--amber)}
+.notice.crisis{background:var(--red-bg);border-left:6px solid var(--red)}
+.notice.crisis b{font:600 1.1rem var(--serif)}
+.steps{margin:8px 0 0;padding-left:1.3em}.steps li{margin:8px 0}
 table{width:100%;border-collapse:collapse;font-size:.95rem}
 th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
-th{font:700 .9rem var(--display)}
+th{font-weight:500;font-size:.85rem;color:var(--soft)}
 .tw{overflow-x:auto}
-.pill{display:inline-block;border-radius:99px;padding:2px 10px;font:700 .8rem var(--display);white-space:nowrap}
-.pill.bad{background:var(--red-bg);color:var(--red);border:1px solid var(--red)}
-.pill.mid{background:var(--amber-bg);color:var(--amber-ink);border:1px solid var(--amber)}
-.pill.ok{background:var(--good-bg);color:var(--link);border:1px solid var(--link)}
+.pill{display:inline-block;border-radius:99px;padding:2px 10px;font:500 .8rem var(--sans);white-space:nowrap}
+.pill.bad{background:var(--red-bg);color:var(--red)}
+.pill.mid{background:var(--amber-bg);color:var(--amber-ink)}
+.pill.ok{background:var(--green-bg);color:var(--green)}
 .choice{display:grid;gap:8px}
-.choice button{text-align:left;background:var(--panel);border:2px solid var(--line);border-radius:6px;padding:12px 14px;cursor:pointer;min-height:56px}
-.choice button[aria-pressed="true"]{border-color:var(--sign);background:var(--good-bg);box-shadow:inset 6px 0 0 var(--sign)}
-.choice b{display:block}.choice span{font-size:.9rem;color:var(--ink-soft)}
-.mic{width:52px;height:52px;border-radius:50%;border:0;background:var(--amber);color:#2a2000;cursor:pointer;display:grid;place-items:center;flex:none}
-.mic svg{width:26px;height:26px}.mic[aria-pressed="true"]{background:var(--red);color:#fff}
-pre.script{white-space:pre-wrap;font:inherit;font-size:.95rem;background:var(--ground);border:1px solid var(--line);border-radius:6px;padding:12px;margin:0}
+.choice button{text-align:left;background:var(--ground);border:2px solid var(--line);border-radius:8px;padding:12px 14px;cursor:pointer;min-height:56px}
+.choice button:hover{border-color:var(--blue)}
+.choice button[aria-pressed="true"]{border-color:var(--blue);background:var(--info-bg)}
+.choice b{display:block}.choice span{font-size:.9rem;color:var(--soft)}
+.mic{width:52px;height:52px;border-radius:50%;border:2px solid var(--blue);background:var(--ground);color:var(--blue);cursor:pointer;display:grid;place-items:center;flex:none}
+.mic svg{width:24px;height:24px}.mic[aria-pressed="true"]{background:var(--red);border-color:var(--red);color:#fff}
+pre.script{white-space:pre-wrap;font:inherit;font-size:.95rem;background:var(--ground);border:1px solid var(--line);border-radius:8px;padding:12px;margin:0}
 .letter{min-height:360px;font-size:.95rem}
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 @media (max-width:560px){.grid{grid-template-columns:repeat(2,1fr)}}
-.tile{border-radius:6px;padding:10px;min-height:90px;border:2px solid var(--ink-soft);font-size:.85rem;display:flex;flex-direction:column;justify-content:space-between}
-.tile b{font:800 1.05rem var(--display)}
-.t-low{background:var(--red-bg);border-color:var(--red)}.t-mid{background:var(--amber-bg);border-color:var(--amber)}.t-ok{background:var(--good-bg);border-color:var(--sign)}
-.t-hid{background:repeating-linear-gradient(45deg,var(--panel),var(--panel) 8px,var(--ground) 8px,var(--ground) 16px);border-style:dashed}
-details{border:1px solid var(--line);border-radius:6px;background:var(--panel)}
-summary{cursor:pointer;padding:12px 14px;font:700 1.1rem var(--display)}
-details>div{padding:0 14px 14px}
-.foot{max-width:780px;margin:0 auto;padding:0 16px 32px}
-.help{background:var(--red-bg);border:2px solid var(--red);border-radius:6px;padding:12px 14px;font-size:.95rem}
-.back{background:none;border:0;color:var(--link);text-decoration:underline;cursor:pointer;padding:6px 0;font-size:.95rem}
+.tile{border-radius:8px;padding:10px;min-height:90px;font-size:.85rem;display:flex;flex-direction:column;justify-content:space-between;background:var(--ground)}
+.tile b{font:600 1rem var(--serif)}
+.t-low{background:var(--red-bg)}.t-mid{background:var(--amber-bg)}.t-ok{background:var(--green-bg)}
+.t-hid{background:repeating-linear-gradient(45deg,var(--ground),var(--ground) 8px,var(--panel) 8px,var(--panel) 16px)}
+details{border-top:1px solid var(--line)}
+summary{cursor:pointer;padding:14px 0;font-weight:500}
+details>div{padding:0 0 16px}
+.foot{max-width:720px;margin:0 auto;padding:8px 20px 36px;color:var(--soft);font-size:.85rem}
+.foot p{margin:0 0 6px}
+.help{background:var(--panel);border-radius:10px;padding:14px 16px;font-size:.95rem}
+.back{background:none;border:0;color:var(--blue);text-decoration:underline;cursor:pointer;padding:8px 0;font-size:.95rem}
 </style>
+</head>
+<body>
 
-<header class="top"><div class="top-in">
-  <a class="mark" href="#home"><i></i>ProofLine</a>
+
+<header class="top">
+  <a class="mark" href="#home">ProofLine</a>
   <button class="sz" id="sz" aria-label="Change text size">Aa Bigger text</button>
-</div></header>
-<nav class="tabs" aria-label="Pages"><div class="tabs-in" id="nav">
-  <a href="#home">Start</a><a href="#check">Will I keep Medicaid?</a><a href="#letter">Explain a letter</a><a href="#write">Write a letter</a><a href="#doctor">Find a doctor</a><a href="#help">Get help</a><a href="#about">About</a>
+</header>
+<nav class="links" aria-label="Pages"><div class="links-in" id="nav">
+  <a href="#home">Home</a><a href="#check">Keep my coverage</a><a href="#letter">Letters</a><a href="#doctor">Find a doctor</a><a href="#help">Get help</a>
 </div></nav>
-<div class="proto">Prototype. Example people and numbers are invented. Do not type your name, ID number or Social Security number.</div>
 
 <main>
 <div id="crisis" class="notice crisis hide" role="alert" style="margin-bottom:18px"><b>You are not alone. Call or text 988 now.</b><br>The 988 Suicide and Crisis Lifeline is free and open all day and night. If you are in danger right now, call 911.</div>
 
 <!-- HOME -->
 <section class="view stack" id="v-home">
-  <div class="sign"><div class="sign-in"><h1>Keep your Medicaid. Get the care it covers.</h1>
-    <p>Starting in 2027, many adults on Medicaid must show 80 hours a month of work, volunteering or school, or show they are exempt. Dates and details can differ by state. ProofLine helps you check, understand your mail, and write back. It is free. It never decides for you.</p></div></div>
-  <h2 style="font-size:1.4rem">What do you need today?</h2>
-  <div class="paths">
-    <a class="path" href="#check"><span><b>Will I keep my Medicaid?</b><em>Answer simple questions, one at a time. About 3 minutes.</em></span></a>
-    <a class="path" href="#letter"><span><b>I got a letter and don’t get it</b><em>Paste it in. We explain it and find the deadline.</em></span></a>
-    <a class="path" href="#write"><span><b>Help me write something</b><em>A letter to Medicaid, your plan, your doctor or your boss.</em></span></a>
-    <a class="path alt" href="#doctor"><span><b>I can’t get an appointment</b><em>Keep a log of your calls. Turn it into proof.</em></span></a>
+  <div class="start">
+    <h1>Keep your Medicaid. Get to a doctor.</h1>
+    <p class="lead">New work rules start in 2027. Many adults on Medicaid will have to show 80 hours a month of work, volunteering or school, or show that they are exempt. This site helps with the two things that go wrong.</p>
   </div>
-  <div class="card"><h3>Why this exists</h3>
-    <p style="margin:0 0 10px">Two things go wrong for people on Medicaid. Some lose coverage because of paperwork, even when they qualify for an exemption. Others keep coverage but cannot find a doctor, because many doctors in the plan’s directory are not really taking patients.</p>
-    <p style="margin:0">ProofLine works on both. <a href="#about">Read what is real and what is not yet built.</a></p></div>
-  <div class="help"><b>Need a person right now?</b> Call 211 for local help. Call or text 988 if you are in crisis. <a href="#help">More ways to get help</a></div>
+  <div class="more">
+    <a class="item" href="#check"><b>1. Find out if you keep your coverage</b><span>Answer a few questions, one at a time. About 3 minutes. Many people lose coverage because of paperwork even though they qualify.</span></a>
+    <a class="item" href="#letter"><b>2. Understand a letter or write one</b><span>Paste a letter to get it explained in plain words. Or write to Medicaid, your plan or your boss, and show you meet the rules.</span></a>
+    <a class="item" href="#doctor"><b>3. Get to a doctor</b><span>Many doctors on your plan’s list are not taking patients. Keep a record of each call so you have proof.</span></a>
+  </div>
+  <p class="note">Free. Please do not type your name, ID number or Social Security number. This is a student project and the examples are made up. <a href="#about">How it works and what is not built yet</a></p>
 </section>
 
 <!-- CHECK -->
 <section class="view stack" id="v-check">
-  <div class="sign" id="sign"><div class="sign-in"><h2 id="sign-h">Will I keep my Medicaid?</h2><p id="sign-p">Answer a few questions. You can say “not sure” to any of them.</p></div></div>
-  <div class="row"><button class="btn ghost small" id="modeWiz">Answer questions</button><button class="btn ghost small" id="modeSay">Tell it in my own words</button></div>
+  <div class="pagehead" id="sign"><div class="sign-in"><h2 id="sign-h">Keep my coverage</h2><p id="sign-p">Answer a few questions. You can say “not sure” to any of them.</p></div></div>
+  <div class="row hide" id="modes"><button class="btn ghost small" id="modeWiz">Answer questions</button><button class="btn ghost small" id="modeSay">Tell it in my own words</button></div>
 
   <div class="q" id="wiz">
     <div class="note" id="wiz-n"></div><div class="meter"><i id="wiz-bar" style="width:0"></i></div>
@@ -184,7 +188,7 @@ details>div{padding:0 14px 14px}
     <div class="card"><h3>What we understood</h3><ul class="facts" id="heard"></ul></div>
   </div>
 
-  <div class="card"><h3>Hours this month</h3>
+  <details id="hoursbox"><summary>Keep a log of my hours this month</summary><div><div>
     <div class="bar" id="meter"><i id="meterbar" style="width:0"></i><span id="metertxt">0 of 80</span></div>
     <div class="row" style="margin-top:12px;align-items:flex-end">
       <div style="flex:1 1 110px"><label for="hdate">Day</label><input type="text" id="hdate" placeholder="Dec 18"></div>
@@ -195,16 +199,17 @@ details>div{padding:0 14px 14px}
     <div class="tw" style="margin-top:10px"><table><tbody id="hlog"></tbody></table></div>
     <div class="row" style="margin-top:10px"><button class="btn small ghost" id="huse">Use these hours in my check</button><button class="btn small ghost" id="hclear">Clear</button></div>
     <p class="note" style="margin:10px 0 0">Saved only in this browser. Paid work, volunteering and a work program all count toward 80.</p></div>
+</div></details>
 </section>
 
 <!-- LETTER -->
 <section class="view stack" id="v-letter">
-  <div class="sign blue"><div class="sign-in"><h2>I got a letter and don’t understand it</h2><p>Paste the words from the letter. We explain it in plain words, find the deadline, and list what to do.</p></div></div>
+  <div class="pagehead"><h1>Letters</h1><p>Paste a letter you got and we explain it. Or <a href="#write">write a letter of your own</a>.</p></div>
   <div class="card">
     <label for="ltext">The letter</label>
     <div class="row" style="flex-wrap:nowrap;align-items:flex-start"><textarea id="ltext" placeholder="Paste or type the letter here. Leave out your name, member ID and Social Security number."></textarea><button class="mic hide" id="mic2" aria-pressed="false" aria-label="Speak"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V22h2v-3.08A7 7 0 0 0 19 12h-2z"/></svg></button></div>
     <div class="row" style="margin-top:12px"><button class="btn" id="lgo">Explain this letter</button><button class="btn ghost small" id="lex">Use an example letter</button></div>
-    <p class="note hide" id="lno" style="margin:10px 0 0">The explainer needs Claude, which is not available here. Use “Get help” to reach a person, or read the checklist below.</p>
+    <p class="note hide" id="lno" style="margin:10px 0 0">The AI explainer is not switched on in this version of the site. Use the five-step checklist below, or <a href="#help">talk to a person</a>.</p>
   </div>
   <div id="lout" class="stack hide"></div>
   <details><summary>If you cannot use the explainer, check these five things</summary><div><ol class="steps">
@@ -217,7 +222,7 @@ details>div{padding:0 14px 14px}
 
 <!-- WRITE -->
 <section class="view stack" id="v-write">
-  <div class="sign blue"><div class="sign-in"><h2>Help me write something</h2><p>Pick what you need. Tell us a few words. We write a first draft in plain words. You edit it and send it yourself.</p></div></div>
+  <div class="pagehead"><h1>Write a letter</h1><p>Pick what you need and tell us a few words. We write a first draft. You change it and send it yourself. Got a letter you do not understand? <a href="#letter">Explain it first</a>.</p></div>
   <div class="card"><h3>1. What do you want to write?</h3><div class="choice" id="wtypes"></div></div>
   <div class="card"><h3>2. What should it say?</h3>
     <label for="wdet" class="note" style="font-weight:400">A few words is fine. Dates, hours and what happened. No names or ID numbers.</label>
@@ -233,7 +238,7 @@ details>div{padding:0 14px 14px}
 
 <!-- DOCTOR -->
 <section class="view stack" id="v-doctor">
-  <div class="sign"><div class="sign-in"><h2>I can’t get an appointment</h2><p>Many doctors on a plan’s list are not taking new patients, or the number is wrong. Keep a record of every call. It becomes proof.</p></div></div>
+  <div class="pagehead"><h1>Find a doctor</h1><p>Many doctors on a plan’s list are not taking new patients, or the number is wrong. Keep a record of every call. It becomes proof.</p></div>
   <div class="card"><h3>Before you call</h3>
     <p style="margin:0 0 8px">Ask these three things:</p>
     <ol class="steps"><li>Is this the right number for this doctor?</li><li>Are they taking new patients who have Medicaid? Say the name of your plan.</li><li>What is the next open appointment?</li></ol>
@@ -262,7 +267,7 @@ details>div{padding:0 14px 14px}
 
 <!-- HELP -->
 <section class="view stack" id="v-help">
-  <div class="sign"><div class="sign-in"><h2>Talk to a person</h2><p>ProofLine is a prototype. These are real places where a person can help.</p></div></div>
+  <div class="pagehead"><h1>Talk to a person</h1><p>These are real places where a person can help.</p></div>
   <div class="help"><b>In danger or in crisis?</b> Call 911 for danger. Call or text 988 for the Suicide and Crisis Lifeline.</div>
   <div class="card"><h3>Local help</h3><ul class="steps">
     <li><b>Call 211.</b> It is free. Ask for a health benefits helper or legal aid near you.</li>
@@ -274,28 +279,28 @@ details>div{padding:0 14px 14px}
 
 <!-- ABOUT -->
 <section class="view stack" id="v-about">
-  <div class="sign"><div class="sign-in"><h2>About ProofLine</h2><p>A student project for the Presidential SI Challenge. A prototype, not a state agency, a lawyer or a health plan.</p></div></div>
-  <div class="card"><h3>The two gaps</h3>
-    <p><b>Losing coverage to paperwork.</b> Arkansas tried a work requirement in 2018 and about 18,000 adults lost coverage, many because they did not know about or could not report hours (Sommers and others, 2020).</p>
-    <p style="margin:0"><b>Keeping coverage but losing care.</b> A federal inspector general review found many behavioral health providers listed by plans were not active: 55% in Medicare Advantage, 63% in rural areas, and 28% in Medicaid managed care. A listed doctor is not always a real appointment.</p></div>
-  <div class="card"><h3>What is real in this prototype</h3><ul class="steps">
-    <li><b>Real:</b> the coverage check, the rules behind it, the hours log, your call log, and the letter and letter-explainer tools.</li>
+  <div class="pagehead"><h1>How this works</h1><p>A student project for the Presidential SI Challenge. It is a prototype. It is not a state agency, a lawyer or a health plan.</p></div>
+  <div class="card"><h3>The two problems</h3>
+    <p><b>Losing coverage to paperwork.</b> Arkansas tried a work requirement in 2018 and about 18,000 adults lost coverage, many because they did not know about it or could not report their hours (Sommers and others, 2020).</p>
+    <p><b>Keeping coverage but not getting care.</b> A federal inspector general review found that many behavioral health providers listed by plans were not active: 55% in Medicare Advantage, 63% in rural areas and 28% in Medicaid managed care. A name on a list is not always a real appointment.</p></div>
+  <div class="card"><h3>What works today and what does not</h3><ul class="steps">
+    <li><b>Works:</b> the coverage check and the rules behind it, the hours log, the call log, and the letter tools.</li>
     <li><b>Simulated:</b> the calling assistant. No real calls are placed.</li>
-    <li><b>Invented data:</b> the county map below.</li>
-    <li><b>Not built yet:</b> a phone line, real directory calls, a real public map.</li></ul></div>
+    <li><b>Made up:</b> the county map data.</li>
+    <li><b>Not built yet:</b> a phone line, real calls to clinics, a real public map.</li></ul>
+    <p class="note" style="margin-top:10px">Your hours and calls stay in this browser. Text you send to the AI tools has Social Security-style numbers removed first.</p></div>
   <div class="card"><h3>How the check decides</h3>
-    <p style="margin:0 0 10px">Claude only turns words into facts. A rules checker made from the federal rule makes the decision, so the AI cannot invent an exemption. Every answer shows the rule and page. When a fact is missing, ProofLine asks. A person confirms before anyone relies on it.</p>
+    <p>The AI only turns your words into a list of facts. A rules checker built from the federal rule makes the decision, so the AI cannot invent an exemption. Each answer shows the rule and the page. If a fact is missing, it asks you. A person confirms before anyone relies on the result.</p>
     <p class="note" id="testline"></p>
-    <details><summary>The rules it uses</summary><div class="tw"><table><thead><tr><th>Rule</th><th>What it says</th><th>Where</th></tr></thead><tbody id="ruletable"></tbody></table></div></details></div>
-  <div class="card"><h3>What a public care desert map would show</h3>
-    <div class="notice warn" style="margin-bottom:10px"><b>Invented data.</b> “Sample State” is not real.</div>
-    <div class="grid" id="tiles"></div>
-    <p class="note" style="margin:10px 0 0">A county appears only after at least 10 verified calls, so no caller can be picked out. Red is under 25% getting an appointment in 30 days, yellow 25 to 49%, green 50% or more.</p></div>
-  <div class="card"><h3>Privacy</h3><p style="margin:0">Your hours and call log stay in this browser. Text you ask Claude to read is sent to Claude with Social Security-style numbers removed first. Do not type your name, ID number, date of birth or address.</p></div>
+    <details><summary>The rules it uses</summary><div class="tw"><table><thead><tr><th>Rule</th><th>What it says</th><th>Where</th></tr></thead><tbody id="ruletable"></tbody></table></div></details>
+    <details><summary>A care desert map, with made up data</summary><div>
+      <div class="notice warn" style="margin-bottom:10px"><b>Made up.</b> “Sample State” is not real.</div>
+      <div class="grid" id="tiles"></div>
+      <p class="note" style="margin:10px 0 0">A county appears only after at least 10 verified calls, so no caller can be picked out. Red is under 25% getting an appointment in 30 days, yellow 25 to 49%, green 50% or more.</p></div></details></div>
   <p class="note">Rule text is from the Medicaid community engagement interim final rule, 91 Fed. Reg. (3 June 2026), pages 33363 to 33387. Page markers are approximate where a section crossed a page.</p>
 </section>
 </main>
-<div class="foot"><div class="help"><b>Need a person?</b> Call 211 for local help. Call or text 988 in a crisis.</div></div>
+<div class="foot"><p><b>Need a person right now?</b> Call 211 for local help. Call or text 988 in a crisis.</p><p>Student prototype. The people, clinics and numbers in the examples are made up. <a href="#about">How this works</a></p></div>
 
 <script src="rules.js"></script>
 <script src="prompts.js"></script>
