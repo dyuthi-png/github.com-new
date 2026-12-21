@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ProofLine</title>
+<meta name="claude:search" content="ProofLine is a plain-language guide for people on Medicaid facing the 2027 work requirements. It checks one question at a time whether you may keep coverage, explains confusing letters, helps write letters and appeals, and keeps a log of calls to doctors who do not answer. It looks like a highway guide sign, green and white with amber warnings, with large type and a text-size button. Also called a Medicaid navigator or benefits helper. Prototype with invented example data.">
+<style>
+/* Plan: highway guide-sign green and white on a cool pale ground; amber means "a person must check"; blue means "we are asking you".
+   Type: system sans at a large size, bold condensed headings; text-size button for low vision. One narrow column.
+   Memorable element: the status sign. Everything else stays quiet. */
+:root{
+  --sign:#0a5c45; --sign-deep:#073f31; --on-sign:#fff;
+  --ink:#16211c; --ink-soft:#46564e; --ground:#eef1ef; --panel:#fff; --line:#c3cec7;
+  --amber:#f2b705; --amber-bg:#fff4cc; --amber-ink:#4a3600;
+  --blue:#1b5ea6; --blue-bg:#e3eefa; --red:#b3261e; --red-bg:#fde8e6; --good-bg:#e1f2ea; --link:#0a5c45;
+  --display:"Arial Narrow","Roboto Condensed","Helvetica Neue",Arial,sans-serif; --body:"Atkinson Hyperlegible",Verdana,"Segoe UI",Arial,sans-serif;
+  --fs:18;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --ink:#e8efeb;--ink-soft:#a9b9b0;--ground:#0f1714;--panel:#17231e;--line:#2f4038;--amber-bg:#3a2f08;--amber-ink:#ffe08a;--blue:#7db4f0;--blue-bg:#14283d;--red:#ff9b92;--red-bg:#3d1714;--good-bg:#12302a;--link:#8fd9bd;color-scheme:dark}}
+html{font-size:calc(var(--fs)*1px);-webkit-text-size-adjust:100%}
+html[data-size="1"]{--fs:22}html[data-size="2"]{--fs:26}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink);font:400 1rem/1.55 var(--body)}
+h1,h2,h3{font-family:var(--display);line-height:1.12;margin:0;text-wrap:balance}
+a{color:var(--link)}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+<style>
+.top{background:var(--sign-deep);color:var(--on-sign)}
+.top-in{max-width:780px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px}
+.mark{font:800 1.5rem/1 var(--display);color:inherit;text-decoration:none}
+.mark i{display:inline-block;width:.5em;height:.5em;background:var(--amber);border-radius:50%;margin-right:.3em}
+.sz{margin-left:auto;background:none;border:2px solid #fff;color:#fff;border-radius:6px;padding:6px 10px;cursor:pointer;font-weight:700}
+nav.tabs{background:var(--sign)}
+.tabs-in{max-width:780px;margin:0 auto;display:flex;overflow-x:auto;scrollbar-width:none}
+.tabs a{flex:0 0 auto;color:#fff;text-decoration:none;padding:13px 14px;font:700 .95rem/1.1 var(--display);border-bottom:5px solid transparent;opacity:.85;white-space:nowrap}
+.tabs a[aria-current="page"]{opacity:1;border-bottom-color:var(--amber)}
+.proto{background:var(--amber);color:#2a2000;text-align:center;font-size:.85rem;padding:4px 8px}
+main{max-width:780px;margin:0 auto;padding:20px 16px 40px}
+.view{display:none}.view.on{display:block}
+.stack>*+*{margin-top:18px}
+.note{font-size:.85rem;color:var(--ink-soft)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px}
+.card h2,.card h3{font-size:1.35rem;margin-bottom:8px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{border:2px solid var(--sign);background:var(--sign);color:#fff;border-radius:6px;padding:12px 18px;font:700 1rem/1.1 var(--display);cursor:pointer;min-height:48px}
+.btn:hover{background:var(--sign-deep)}
+.btn.ghost{background:transparent;color:var(--link);border-color:var(--link)}
+.btn.small{padding:8px 12px;min-height:40px;font-size:.9rem}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+textarea,input[type=number],input[type=text],select{width:100%;border:2px solid var(--line);border-radius:6px;background:var(--panel);padding:10px 12px;min-height:48px}
+textarea{min-height:120px;resize:vertical}
+label{font-weight:700;display:block;margin-bottom:4px}
+.sign{background:var(--sign);color:#fff;border-radius:10px;padding:6px}
+.sign-in{border:3px solid #fff;border-radius:6px;padding:16px}
+.sign h1,.sign h2{font-size:clamp(1.7rem,7vw,2.4rem);font-weight:800}
+.sign p{margin:8px 0 0;font-size:1.1rem}
+.sign.amber{background:var(--amber);color:#201800}.sign.amber .sign-in{border-color:#201800}
+.sign.blue{background:var(--blue);color:#fff}
+.sign.red{background:#8f1d17}
+.paths{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:600px){.paths{grid-template-columns:1fr}}
+.path{display:block;text-decoration:none;color:#fff;background:var(--sign);border-radius:10px;padding:5px}
+.path span{display:block;border:3px solid #fff;border-radius:6px;padding:14px;height:100%}
+.path b{display:block;font:800 1.35rem/1.15 var(--display)}
+.path em{display:block;font-style:normal;margin-top:6px;font-size:.95rem;opacity:.92}
+.path:hover{background:var(--sign-deep)}
+.path.alt{background:#1b4f87}
+.q{border:2px solid var(--blue);background:var(--blue-bg);border-radius:6px;padding:14px}
+.q h2{font-size:1.5rem;margin-bottom:6px}
+.q .hint{margin:0 0 12px;color:var(--ink-soft);font-size:.9rem}
+.ans{display:flex;gap:10px;flex-wrap:wrap}
+.ans .btn{flex:1 1 130px;min-height:56px}
+.meter{height:12px;border-radius:6px;background:var(--line);overflow:hidden;margin:6px 0 14px}
+.meter i{display:block;height:100%;background:var(--sign);transition:width .25s}
+.bar{height:30px;border-radius:4px;background:var(--line);position:relative;overflow:hidden}
+.bar i{position:absolute;inset:0 auto 0 0;background:var(--sign)}
+.bar span{position:absolute;right:8px;line-height:30px;font:800 .9rem var(--display)}
+.facts{list-style:none;margin:0;padding:0}
+.facts li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:5px 0;font-size:.95rem}
+.facts b{text-align:right}.unk{color:var(--ink-soft);font-weight:400}
+.rule{border-left:6px solid var(--sign);padding:4px 0 4px 12px;margin-top:10px}
+.rule b{display:block}.rule small{display:block;color:var(--ink-soft)}
+.notice{border-radius:6px;padding:12px 14px;font-size:.95rem}
+.notice.warn{background:var(--amber-bg);color:var(--amber-ink);border:2px solid var(--amber)}
+.notice.crisis{background:var(--red-bg);border:2px solid var(--red)}
+.notice.crisis b{font:800 1.2rem var(--display)}
+.steps{margin:8px 0 0;padding-left:1.4em}.steps li{margin:6px 0}
+table{width:100%;border-collapse:collapse;font-size:.95rem}
+th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:700 .9rem var(--display)}
+.tw{overflow-x:auto}
+.pill{display:inline-block;border-radius:99px;padding:2px 10px;font:700 .8rem var(--display);white-space:nowrap}
+.pill.bad{background:var(--red-bg);color:var(--red);border:1px solid var(--red)}
+.pill.mid{background:var(--amber-bg);color:var(--amber-ink);border:1px solid var(--amber)}
+.pill.ok{background:var(--good-bg);color:var(--link);border:1px solid var(--link)}
+.choice{display:grid;gap:8px}
+.choice button{text-align:left;background:var(--panel);border:2px solid var(--line);border-radius:6px;padding:12px 14px;cursor:pointer;min-height:56px}
+.choice button[aria-pressed="true"]{border-color:var(--sign);background:var(--good-bg);box-shadow:inset 6px 0 0 var(--sign)}
+.choice b{display:block}.choice span{font-size:.9rem;color:var(--ink-soft)}
+.mic{width:52px;height:52px;border-radius:50%;border:0;background:var(--amber);color:#2a2000;cursor:pointer;display:grid;place-items:center;flex:none}
+.mic svg{width:26px;height:26px}.mic[aria-pressed="true"]{background:var(--red);color:#fff}
+pre.script{white-space:pre-wrap;font:inherit;font-size:.95rem;background:var(--ground);border:1px solid var(--line);border-radius:6px;padding:12px;margin:0}
+.letter{min-height:360px;font-size:.95rem}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+@media (max-width:560px){.grid{grid-template-columns:repeat(2,1fr)}}
+.tile{border-radius:6px;padding:10px;min-height:90px;border:2px solid var(--ink-soft);font-size:.85rem;display:flex;flex-direction:column;justify-content:space-between}
+.tile b{font:800 1.05rem var(--display)}
+.t-low{background:var(--red-bg);border-color:var(--red)}.t-mid{background:var(--amber-bg);border-color:var(--amber)}.t-ok{background:var(--good-bg);border-color:var(--sign)}
+.t-hid{background:repeating-linear-gradient(45deg,var(--panel),var(--panel) 8px,var(--ground) 8px,var(--ground) 16px);border-style:dashed}
+details{border:1px solid var(--line);border-radius:6px;background:var(--panel)}
+summary{cursor:pointer;padding:12px 14px;font:700 1.1rem var(--display)}
+details>div{padding:0 14px 14px}
+.foot{max-width:780px;margin:0 auto;padding:0 16px 32px}
+.help{background:var(--red-bg);border:2px solid var(--red);border-radius:6px;padding:12px 14px;font-size:.95rem}
+.back{background:none;border:0;color:var(--link);text-decoration:underline;cursor:pointer;padding:6px 0;font-size:.95rem}
+</style>
+
+<header class="top"><div class="top-in">
+  <a class="mark" href="#home"><i></i>ProofLine</a>
+  <button class="sz" id="sz" aria-label="Change text size">Aa Bigger text</button>
+</div></header>
+<nav class="tabs" aria-label="Pages"><div class="tabs-in" id="nav">
+  <a href="#home">Start</a><a href="#check">Will I keep Medicaid?</a><a href="#letter">Explain a letter</a><a href="#write">Write a letter</a><a href="#doctor">Find a doctor</a><a href="#help">Get help</a><a href="#about">About</a>
+</div></nav>
+<div class="proto">Prototype. Example people and numbers are invented. Do not type your name, ID number or Social Security number.</div>
+
+<main>
+<div id="crisis" class="notice crisis hide" role="alert" style="margin-bottom:18px"><b>You are not alone. Call or text 988 now.</b><br>The 988 Suicide and Crisis Lifeline is free and open all day and night. If you are in danger right now, call 911.</div>
+
+<!-- HOME -->
+<section class="view stack" id="v-home">
+  <div class="sign"><div class="sign-in"><h1>Keep your Medicaid. Get the care it covers.</h1>
+    <p>Starting in 2027, many adults on Medicaid must show 80 hours a month of work, volunteering or school, or show they are exempt. Dates and details can differ by state. ProofLine helps you check, understand your mail, and write back. It is free. It never decides for you.</p></div></div>
+  <h2 style="font-size:1.4rem">What do you need today?</h2>
+  <div class="paths">
+    <a class="path" href="#check"><span><b>Will I keep my Medicaid?</b><em>Answer simple questions, one at a time. About 3 minutes.</em></span></a>
+    <a class="path" href="#letter"><span><b>I got a letter and don’t get it</b><em>Paste it in. We explain it and find the deadline.</em></span></a>
+    <a class="path" href="#write"><span><b>Help me write something</b><em>A letter to Medicaid, your plan, your doctor or your boss.</em></span></a>
+    <a class="path alt" href="#doctor"><span><b>I can’t get an appointment</b><em>Keep a log of your calls. Turn it into proof.</em></span></a>
+  </div>
+  <div class="card"><h3>Why this exists</h3>
+    <p style="margin:0 0 10px">Two things go wrong for people on Medicaid. Some lose coverage because of paperwork, even when they qualify for an exemption. Others keep coverage but cannot find a doctor, because many doctors in the plan’s directory are not really taking patients.</p>
+    <p style="margin:0">ProofLine works on both. <a href="#about">Read what is real and what is not yet built.</a></p></div>
+  <div class="help"><b>Need a person right now?</b> Call 211 for local help. Call or text 988 if you are in crisis. <a href="#help">More ways to get help</a></div>
+</section>
+
+<!-- CHECK -->
+<section class="view stack" id="v-check">
+  <div class="sign" id="sign"><div class="sign-in"><h2 id="sign-h">Will I keep my Medicaid?</h2><p id="sign-p">Answer a few questions. You can say “not sure” to any of them.</p></div></div>
+  <div class="row"><button class="btn ghost small" id="modeWiz">Answer questions</button><button class="btn ghost small" id="modeSay">Tell it in my own words</button></div>
+
+  <div class="q" id="wiz">
+    <div class="note" id="wiz-n"></div><div class="meter"><i id="wiz-bar" style="width:0"></i></div>
+    <h2 id="wiz-q"></h2><p class="hint" id="wiz-h"></p>
+    <div id="wiz-in" class="ans"></div>
+    <button class="back" id="wiz-back">Back</button>
+  </div>
+
+  <div class="card hide" id="say">
+    <label for="story">Say or type your month</label>
+    <div class="row" style="flex-wrap:nowrap;align-items:flex-start">
+      <textarea id="story" placeholder="Example: I drove a delivery truck 64 hours in November and made $480. I have a bad back but no doctor’s note."></textarea>
+      <button class="mic hide" id="mic" aria-pressed="false" aria-label="Speak"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V22h2v-3.08A7 7 0 0 0 19 12h-2z"/></svg></button>
+    </div>
+    <div class="row" style="margin-top:12px"><button class="btn" id="go">Check my month</button></div>
+    <p class="note" id="sayNote" style="margin:10px 0 0">Claude turns your words into a list of facts. It does not decide anything. A rules checker decides.</p>
+  </div>
+
+  <div id="result" class="stack hide">
+    <div class="card" id="whycard"><h3>Why</h3><p id="why" style="margin:0"></p><div id="rules"></div>
+      <div class="notice warn hide" id="confirm" style="margin-top:14px"><b>A person confirms this.</b> ProofLine does not decide your coverage. Your state does. Show them this page, or copy the summary below.</div>
+      <div class="notice warn hide" id="short" style="margin-top:14px"><b>This is not the end.</b> Ask a caseworker to look for an exemption you may have missed. If this is hard to carry, call or text 988 any time.</div>
+      <div class="row" style="margin-top:14px"><button class="btn" id="toWrite">Write a letter about this</button><button class="btn small ghost" id="speak">Read aloud</button><button class="btn small ghost" id="handoff">Copy summary</button><button class="btn small ghost" id="redo">Start over</button></div>
+      <pre class="script hide" id="handtext" style="margin-top:12px"></pre></div>
+    <div class="card hide" id="qcard"><h3>A few answers are missing</h3><div id="qs" class="stack"></div></div>
+    <div class="card"><h3>What we understood</h3><ul class="facts" id="heard"></ul></div>
+  </div>
+
+  <div class="card"><h3>Hours this month</h3>
+    <div class="bar" id="meter"><i id="meterbar" style="width:0"></i><span id="metertxt">0 of 80</span></div>
+    <div class="row" style="margin-top:12px;align-items:flex-end">
+      <div style="flex:1 1 110px"><label for="hdate">Day</label><input type="text" id="hdate" placeholder="Dec 18"></div>
+      <div style="flex:1 1 140px"><label for="htype">What</label><select id="htype"><option value="hoursWork">Paid work</option><option value="hoursService">Volunteering</option><option value="hoursProgram">Job training</option></select></div>
+      <div style="flex:1 1 80px"><label for="hhrs">Hours</label><input type="number" id="hhrs" min="0" max="24" step="0.5"></div>
+      <button class="btn" id="hadd">Add</button>
+    </div>
+    <div class="tw" style="margin-top:10px"><table><tbody id="hlog"></tbody></table></div>
+    <div class="row" style="margin-top:10px"><button class="btn small ghost" id="huse">Use these hours in my check</button><button class="btn small ghost" id="hclear">Clear</button></div>
+    <p class="note" style="margin:10px 0 0">Saved only in this browser. Paid work, volunteering and a work program all count toward 80.</p></div>
+</section>
+
+<!-- LETTER -->
+<section class="view stack" id="v-letter">
+  <div class="sign blue"><div class="sign-in"><h2>I got a letter and don’t understand it</h2><p>Paste the words from the letter. We explain it in plain words, find the deadline, and list what to do.</p></div></div>
+  <div class="card">
+    <label for="ltext">The letter</label>
+    <div class="row" style="flex-wrap:nowrap;align-items:flex-start"><textarea id="ltext" placeholder="Paste or type the letter here. Leave out your name, member ID and Social Security number."></textarea><button class="mic hide" id="mic2" aria-pressed="false" aria-label="Speak"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V22h2v-3.08A7 7 0 0 0 19 12h-2z"/></svg></button></div>
+    <div class="row" style="margin-top:12px"><button class="btn" id="lgo">Explain this letter</button><button class="btn ghost small" id="lex">Use an example letter</button></div>
+    <p class="note hide" id="lno" style="margin:10px 0 0">The explainer needs Claude, which is not available here. Use “Get help” to reach a person, or read the checklist below.</p>
+  </div>
+  <div id="lout" class="stack hide"></div>
+  <details><summary>If you cannot use the explainer, check these five things</summary><div><ol class="steps">
+    <li>Find the date. Write it on a calendar. Most letters give a deadline to answer.</li>
+    <li>Find what they want from you: a form, a document, a call.</li>
+    <li>Find the phone number on the letter. Call it before the deadline and ask what you need to send.</li>
+    <li>Ask for everything in writing. Write down the date, the time and the name of the person you spoke to.</li>
+    <li>If the letter says coverage will end, ask how to appeal and whether coverage continues while you appeal.</li></ol></div></details>
+</section>
+
+<!-- WRITE -->
+<section class="view stack" id="v-write">
+  <div class="sign blue"><div class="sign-in"><h2>Help me write something</h2><p>Pick what you need. Tell us a few words. We write a first draft in plain words. You edit it and send it yourself.</p></div></div>
+  <div class="card"><h3>1. What do you want to write?</h3><div class="choice" id="wtypes"></div></div>
+  <div class="card"><h3>2. What should it say?</h3>
+    <label for="wdet" class="note" style="font-weight:400">A few words is fine. Dates, hours and what happened. No names or ID numbers.</label>
+    <div class="row" style="flex-wrap:nowrap;align-items:flex-start"><textarea id="wdet"></textarea><button class="mic hide" id="mic3" aria-pressed="false" aria-label="Speak"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V22h2v-3.08A7 7 0 0 0 19 12h-2z"/></svg></button></div>
+    <p class="note" id="wctx" style="margin:8px 0 0"></p>
+    <div class="row" style="margin-top:12px"><button class="btn" id="wgo">Write my first draft</button></div></div>
+  <div class="card hide" id="wout"><h3>3. Your draft</h3>
+    <textarea id="letter" class="letter"></textarea>
+    <div class="row" style="margin-top:12px"><button class="btn" id="wcopy">Copy</button><button class="btn small ghost" id="wshort">Make it shorter</button><button class="btn small ghost" id="wsimple">Make it simpler</button><button class="btn small ghost" id="wes">Spanish version</button><button class="btn small ghost" id="wsay">Read aloud</button><span class="note" id="wmsg"></span></div>
+    <div id="wesbox" class="hide" style="margin-top:12px"><label for="letter2">Spanish version</label><textarea id="letter2" class="letter" style="min-height:200px"></textarea><p class="note">You can ask the office for free language help. Send the English version unless they say Spanish is fine.</p></div>
+    <div class="notice warn" style="margin-top:12px"><b>Before you send it.</b> Fill the [brackets]. Read every line. Ask a caseworker or advocate to read it. The office decides, not ProofLine, and a letter cannot promise any result.</div></div>
+</section>
+
+<!-- DOCTOR -->
+<section class="view stack" id="v-doctor">
+  <div class="sign"><div class="sign-in"><h2>I can’t get an appointment</h2><p>Many doctors on a plan’s list are not taking new patients, or the number is wrong. Keep a record of every call. It becomes proof.</p></div></div>
+  <div class="card"><h3>Before you call</h3>
+    <p style="margin:0 0 8px">Ask these three things:</p>
+    <ol class="steps"><li>Is this the right number for this doctor?</li><li>Are they taking new patients who have Medicaid? Say the name of your plan.</li><li>What is the next open appointment?</li></ol>
+    <p class="note" style="margin:10px 0 0">Write down the date, who you spoke to, and what they said. If nobody answers, call a second time on a different day.</p></div>
+  <div class="card"><h3>My calls</h3>
+    <div class="row" style="align-items:flex-end">
+      <div style="flex:2 1 180px"><label for="cname">Doctor or clinic</label><input type="text" id="cname" placeholder="Name from the plan’s list"></div>
+      <div style="flex:2 1 200px"><label for="cres">What happened</label><select id="cres"></select></div>
+      <div style="flex:1 1 90px"><label for="cwk">Wait (weeks)</label><input type="number" id="cwk" min="0"></div>
+      <div style="flex:1 1 110px"><label for="cdate">Date</label><input type="text" id="cdate" placeholder="Dec 18"></div>
+      <button class="btn" id="cadd">Add call</button></div>
+    <div class="tw" style="margin-top:10px"><table><thead><tr><th>Date</th><th>Who</th><th>What happened</th><th></th></tr></thead><tbody id="clog"></tbody></table></div>
+    <p class="note" id="csum" style="margin:10px 0 0"></p>
+    <div class="row" style="margin-top:10px"><button class="btn" id="cletter">Write a letter using my calls</button></div></div>
+  <div class="card"><h3>Other places to try</h3><ul class="steps">
+    <li>Ask your plan for a care coordinator or a case manager. Ask them to find you an appointment.</li>
+    <li>Ask if a community health center near you sees patients with Medicaid.</li>
+    <li>Ask if a video or phone visit (telehealth) is covered.</li>
+    <li>Call 211 and ask for local health help.</li></ul></div>
+  <details><summary>See how a calling assistant would do this (simulation)</summary><div>
+    <div class="notice warn" style="margin-bottom:12px"><b>Simulation.</b> No real calls are placed. The clinics and answers are invented.</div>
+    <div class="row"><button class="btn small" id="runcalls">Run the example calls</button><button class="btn small ghost" id="resetcalls">Start over</button></div>
+    <div class="tw" style="margin-top:10px"><table><thead><tr><th>Listed</th><th>Result</th></tr></thead><tbody id="simlog"></tbody></table></div>
+    <pre class="script hide" id="simtxt" style="margin-top:10px"></pre></div></details>
+</section>
+
+<!-- HELP -->
+<section class="view stack" id="v-help">
+  <div class="sign"><div class="sign-in"><h2>Talk to a person</h2><p>ProofLine is a prototype. These are real places where a person can help.</p></div></div>
+  <div class="help"><b>In danger or in crisis?</b> Call 911 for danger. Call or text 988 for the Suicide and Crisis Lifeline.</div>
+  <div class="card"><h3>Local help</h3><ul class="steps">
+    <li><b>Call 211.</b> It is free. Ask for a health benefits helper or legal aid near you.</li>
+    <li><b>Your state Medicaid office.</b> The phone number is on the back of your Medicaid card and on your state’s Medicaid website.</li>
+    <li><b>Your health plan.</b> The member services number is on your plan card.</li>
+    <li><b>A community health center.</b> Many have staff who help with Medicaid paperwork.</li></ul></div>
+  <div class="card"><h3>Keep these in one folder</h3><ul class="steps"><li>Every letter, with the date you got it written on top</li><li>Your hours log and any pay stubs</li><li>Your call log</li><li>A note of every phone call: date, time, name, what they said</li></ul></div>
+</section>
+
+<!-- ABOUT -->
+<section class="view stack" id="v-about">
+  <div class="sign"><div class="sign-in"><h2>About ProofLine</h2><p>A student project for the Presidential SI Challenge. A prototype, not a state agency, a lawyer or a health plan.</p></div></div>
+  <div class="card"><h3>The two gaps</h3>
+    <p><b>Losing coverage to paperwork.</b> Arkansas tried a work requirement in 2018 and about 18,000 adults lost coverage, many because they did not know about or could not report hours (Sommers and others, 2020).</p>
+    <p style="margin:0"><b>Keeping coverage but losing care.</b> A federal inspector general review found many behavioral health providers listed by plans were not active: 55% in Medicare Advantage, 63% in rural areas, and 28% in Medicaid managed care. A listed doctor is not always a real appointment.</p></div>
+  <div class="card"><h3>What is real in this prototype</h3><ul class="steps">
+    <li><b>Real:</b> the coverage check, the rules behind it, the hours log, your call log, and the letter and letter-explainer tools.</li>
+    <li><b>Simulated:</b> the calling assistant. No real calls are placed.</li>
+    <li><b>Invented data:</b> the county map below.</li>
+    <li><b>Not built yet:</b> a phone line, real directory calls, a real public map.</li></ul></div>
+  <div class="card"><h3>How the check decides</h3>
+    <p style="margin:0 0 10px">Claude only turns words into facts. A rules checker made from the federal rule makes the decision, so the AI cannot invent an exemption. Every answer shows the rule and page. When a fact is missing, ProofLine asks. A person confirms before anyone relies on it.</p>
+    <p class="note" id="testline"></p>
+    <details><summary>The rules it uses</summary><div class="tw"><table><thead><tr><th>Rule</th><th>What it says</th><th>Where</th></tr></thead><tbody id="ruletable"></tbody></table></div></details></div>
+  <div class="card"><h3>What a public care desert map would show</h3>
+    <div class="notice warn" style="margin-bottom:10px"><b>Invented data.</b> “Sample State” is not real.</div>
+    <div class="grid" id="tiles"></div>
+    <p class="note" style="margin:10px 0 0">A county appears only after at least 10 verified calls, so no caller can be picked out. Red is under 25% getting an appointment in 30 days, yellow 25 to 49%, green 50% or more.</p></div>
+  <div class="card"><h3>Privacy</h3><p style="margin:0">Your hours and call log stay in this browser. Text you ask Claude to read is sent to Claude with Social Security-style numbers removed first. Do not type your name, ID number, date of birth or address.</p></div>
+  <p class="note">Rule text is from the Medicaid community engagement interim final rule, 91 Fed. Reg. (3 June 2026), pages 33363 to 33387. Page markers are approximate where a section crossed a page.</p>
+</section>
+</main>
+<div class="foot"><div class="help"><b>Need a person?</b> Call 211 for local help. Call or text 988 in a crisis.</div></div>
+
+<script src="rules.js"></script>
+<script src="prompts.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

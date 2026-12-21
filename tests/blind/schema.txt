@@ -1,0 +1,14 @@
+Turn each narrative into a JSON facts object. Use ONLY what the narrative says. true/false/null: null means the narrative did not say. Convention: if the narrative says "Nothing else applies to <name>", set every exemption fact below to false (and frail to "none") unless the narrative says otherwise. Do not set hours or income from that sentence; if hours or income are not stated, use null.
+Fields:
+age (number|null)
+medicare (bool|null): enrolled in Medicare Part A or B
+pregnantOrPostpartum, formerFoster (in foster care at 18 and on Medicaid then, under 26), americanIndian, childUnder14Caretaker (cares for a child aged 13 or under), veteran100 (100% VA disability), snapOrTanf (household gets SNAP and subject to SNAP work rules, or meets TANF work rules), sudTreatment (in a drug or alcohol treatment program), incarcerated3mo (in jail or prison in the past 3 months): bool|null
+disabledCaregiver: null if unknown; false if no; otherwise {"lives": bool, "relative": bool, "hours": number|null} for a person who cares for someone with a disability (lives = lives with that person, relative = is family, hours = hours of help per month if stated)
+frail: "documented" (a qualifying health condition AND evidence such as a doctor's letter), "undocumented" (says they have a health problem but no diagnosis or paperwork), "none", or null
+hoursWork, hoursService (volunteering), hoursProgram (job training or work program), income (dollars this month): number|null
+educationHalfTime (bool|null): enrolled at least half-time (full-time counts)
+inpatientDays (number|null): days in a hospital, nursing facility or inpatient psychiatric care this month
+disasterCounty (bool|null): county under a disaster or emergency declaration
+highUnempCounty (bool|null): county unemployment at or above the stated threshold
+medicalTravel (bool|null): traveled away to get medical care
+Do not decide eligibility. Do not add fields.
