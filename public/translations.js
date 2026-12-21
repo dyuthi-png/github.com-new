@@ -2,6 +2,8 @@
  * Written with AI. Not reviewed by native speakers yet. */
 window.PL_TRANSLATIONS = { rows: [], why: {}, patterns: [] };
 window.PL_TRANSLATIONS.rows.push(
+["What goes wrong","Qué sale mal","问题所在","Vấn đề là gì","Ano ang nagkakamali"],["What ProofLine does","Qué hace ProofLine","ProofLine 怎么做","ProofLine làm gì","Ano ang ginagawa ng ProofLine"],
+["Problem 1: People lose Medicaid because of paperwork","Problema 1: Las personas pierden Medicaid por el papeleo","问题一：人们因文书问题失去 Medicaid","Vấn đề 1: Người ta mất Medicaid vì giấy tờ","Problema 1: Nawawalan ng Medicaid ang mga tao dahil sa papeles"],["Problem 2: People keep Medicaid but cannot see a doctor","Problema 2: Las personas conservan Medicaid pero no pueden ver a un médico","问题二：人们保住了 Medicaid，却看不上医生","Vấn đề 2: Người ta còn Medicaid nhưng không khám được bác sĩ","Problema 2: May Medicaid pa rin ang mga tao pero hindi makakita ng doktor"],
 ["Pages","Páginas","页面","Các trang","Mga pahina"],
 ["Home","Inicio","首页","Trang chủ","Home"],
 ["Keep my coverage","Mantener mi cobertura","保住我的保险","Giữ bảo hiểm của tôi","Panatilihin ang coverage ko"],

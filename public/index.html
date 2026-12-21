@@ -185,13 +185,17 @@ footer.site p{margin:0 0 8px}
 .langnote{background:var(--amber-bg);color:var(--amber-ink);font-size:.88rem;padding:9px 0;border-bottom:1px solid var(--line)}
 .pill{display:inline-block;font-size:.82rem;font-weight:500;border-radius:99px;padding:3px 11px;white-space:nowrap}
 .pill.ok{background:var(--green-bg);color:#2f5a45}.pill.demo{background:var(--amber-bg);color:var(--amber-ink)}.pill.todo{background:var(--ground);color:var(--soft);border:1px solid var(--line)}
-.gaps{margin-top:8px;background:var(--ground);border:1px solid var(--line);border-radius:14px;overflow:hidden}
-.gap{display:grid;grid-template-columns:1.05fr 1.5fr 1.7fr auto;gap:8px 22px;padding:20px 24px;border-top:1px solid var(--line);align-items:start}
-.gap:first-child{border-top:0}
-.gap h3{font-size:1.08rem;margin:0}
-.gap p{margin:0;font-size:.95rem}
-.gap .today{color:var(--soft)}
-@media (max-width:860px){.gap{grid-template-columns:1fr;padding:18px}.gap .pill{justify-self:start}}
+.gaps{margin-top:8px}
+.gaphead{font-size:1.15rem;margin:22px 0 10px}
+.gaphead:first-child{margin-top:4px}
+.gapgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}@media (max-width:720px){.gapgrid{grid-template-columns:1fr}}
+.gap{display:flex;flex-direction:column;gap:6px;background:var(--ground);border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+.gap h3{font-size:1.08rem;margin:0 0 4px}
+.gap p{margin:0 0 8px;font-size:.97rem}
+.gap .lbl{font-size:.85rem;color:var(--soft);font-weight:600}
+.gap .today{color:var(--ink)}
+.gap .pill{align-self:flex-start;margin-top:auto}
+
 dl.words{margin:0}dl.words dt{font-weight:600;margin-top:12px}dl.words dd{margin:2px 0 0;color:var(--soft)}
 .mark .wm{font:500 1.45rem/1 var(--serif);letter-spacing:-.01em;color:var(--ink)}.mark .wm b{font-weight:700;color:var(--blue-deep)}
 
@@ -263,13 +267,19 @@ dl.words{margin:0}dl.words dt{font-weight:600;margin-top:12px}dl.words dd{margin
     <h2>Six gaps, and what ProofLine does about each</h2>
     <p class="sub">Where the system fails people today, and how much of the fix exists so far.</p>
     <div class="gaps">
-      <div class="gap"><h3>Nobody tells you if the rule applies to you</h3><p class="today">The work rule has about ten exemptions, and most people do not know which one fits them.</p><p>ProofLine asks a few questions, then shows the rule and the page behind each answer.</p><span class="pill ok">Works now</span></div>
-      <div class="gap"><h3>Proving your hours is hard</h3><p class="today">People must show 80 hours a month, often with no simple way to keep track.</p><p>ProofLine keeps an hours log and drafts a letter to report hours or ask a boss to sign. It does not send anything to the state.</p><span class="pill ok">Works now</span></div>
-      <div class="gap"><h3>Letters are long and deadlines get missed</h3><p class="today">A notice can be dense, and one missed date can end coverage.</p><p>ProofLine explains a letter in plain words and pulls out the deadline. A five-step checklist works for everyone.</p><span class="pill demo">Explainer needs the AI helper</span></div>
-      <div class="gap"><h3>Doctors on the list are not really there</h3><p class="today">A federal review found that 28% of mental health providers listed by Medicaid managed care plans gave care to none of the plan’s members.</p><p>ProofLine turns each failed call into a record, then drafts a letter asking the plan to cover care outside its network.</p><span class="pill ok">Works now</span></div>
-      <div class="gap"><h3>Nobody sees which counties have no care</h3><p class="today">Each person only sees their own calls, so the pattern stays hidden.</p><p>ProofLine would show a county map built from verified calls.</p><span class="pill demo">Sample data only</span></div>
-      <div class="gap"><h3>Language, reading level and no computer</h3><p class="today">Many people read little English, or only have a phone.</p><p>ProofLine uses plain words, five languages, large text and read aloud. A phone line is the next step.</p><span class="pill todo">Phone line not built</span></div>
-    </div>
+<h3 class="gaphead">Problem 1: People lose Medicaid because of paperwork</h3>
+<div class="gapgrid">
+<div class="gap"><h3>Nobody tells you if the rule applies to you</h3><span class="lbl">What goes wrong</span><p class="today">The work rule has about ten exemptions, and most people do not know which one fits them.</p><span class="lbl">What ProofLine does</span><p>ProofLine asks a few questions, then shows the rule and the page behind each answer.</p><span class="pill ok">Works now</span></div>
+<div class="gap"><h3>Proving your hours is hard</h3><span class="lbl">What goes wrong</span><p class="today">People must show 80 hours a month, often with no simple way to keep track.</p><span class="lbl">What ProofLine does</span><p>ProofLine keeps an hours log and drafts a letter to report hours or ask a boss to sign. It does not send anything to the state.</p><span class="pill ok">Works now</span></div>
+<div class="gap"><h3>Letters are long and deadlines get missed</h3><span class="lbl">What goes wrong</span><p class="today">A notice can be dense, and one missed date can end coverage.</p><span class="lbl">What ProofLine does</span><p>ProofLine explains a letter in plain words and pulls out the deadline. A five-step checklist works for everyone.</p><span class="pill demo">Explainer needs the AI helper</span></div>
+<div class="gap"><h3>Language, reading level and no computer</h3><span class="lbl">What goes wrong</span><p class="today">Many people read little English, or only have a phone.</p><span class="lbl">What ProofLine does</span><p>ProofLine uses plain words, five languages, large text and read aloud. A phone line is the next step.</p><span class="pill todo">Phone line not built</span></div>
+</div>
+<h3 class="gaphead">Problem 2: People keep Medicaid but cannot see a doctor</h3>
+<div class="gapgrid">
+<div class="gap"><h3>Doctors on the list are not really there</h3><span class="lbl">What goes wrong</span><p class="today">A federal review found that 28% of mental health providers listed by Medicaid managed care plans gave care to none of the plan’s members.</p><span class="lbl">What ProofLine does</span><p>ProofLine turns each failed call into a record, then drafts a letter asking the plan to cover care outside its network.</p><span class="pill ok">Works now</span></div>
+<div class="gap"><h3>Nobody sees which counties have no care</h3><span class="lbl">What goes wrong</span><p class="today">Each person only sees their own calls, so the pattern stays hidden.</p><span class="lbl">What ProofLine does</span><p>ProofLine would show a county map built from verified calls.</p><span class="pill demo">Sample data only</span></div>
+</div>
+</div>
     <p class="note" style="margin-top:12px">ProofLine does not decide your coverage and does not file anything with your state. It helps you understand, prepare and keep proof.</p>
   </div></div>
 
