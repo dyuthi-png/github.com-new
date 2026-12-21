@@ -7,10 +7,10 @@
 <meta name="claude:search" content="ProofLine is a plain-language guide for people on Medicaid facing the 2027 work requirements. It checks one question at a time whether you may keep coverage, explains confusing letters, helps write letters and appeals, and keeps a log of calls to doctors who do not answer. It looks like a highway guide sign, green and white with amber warnings, with large type and a text-size button. Also called a Medicaid navigator or benefits helper. Prototype with invented example data.">
 <style>
 :root{
-  --ink:#2a3138; --soft:#5f6a73; --ground:#fbfbfa; --panel:#f1f2f1; --line:#dcdfdd;
-  --blue:#3f5f78; --blue-deep:#2f4a5f; --info-bg:#e9eef2;
-  --amber:#b79b4a; --amber-bg:#f5eedb; --amber-ink:#4d4120;
-  --red:#9a5148; --red-bg:#f3e7e4; --green:#4d7a63; --green-bg:#e7efea;
+  --ink:#2e363d; --soft:#66717a; --ground:#ffffff; --panel:#f6f8f8; --line:#e3e8e8;
+  --blue:#4f7390; --blue-deep:#3f6079; --info-bg:#eff4f7;
+  --amber:#cdb774; --amber-bg:#faf5e4; --amber-ink:#53471f;
+  --red:#b0746b; --red-bg:#f8eeec; --green:#6a9680; --green-bg:#eef5f1;
   --serif:Georgia,"Times New Roman",serif;
   --sans:"Segoe UI",system-ui,-apple-system,Roboto,Verdana,sans-serif;
   --fs:18;
@@ -113,7 +113,7 @@ details>div{padding:0 0 16px}
 .back{background:none;border:0;color:var(--blue);text-decoration:underline;cursor:pointer;padding:8px 0;font-size:.95rem}
 .sz{background:none;border:0;color:var(--blue);text-decoration:underline;cursor:pointer;font-size:.88rem;padding:6px 0}
 
-:root{--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;--sage:#e7eee9;--sage-deep:#cfdcd2}
+:root{--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;--sage:#f0f6f3;--sage-deep:#dbe7df}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--sage:#18221e;--sage-deep:#22302a}}
 .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
 header.site{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--ground) 94%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
@@ -145,12 +145,12 @@ main{max-width:none;padding:0}
 .mock i{display:block;font-style:normal;font-size:.75rem;color:var(--soft);margin-bottom:6px}
 @media (max-width:860px){.mock{left:10px;bottom:-22px}}
 .band{padding:64px 0}
-.band.tint{background:var(--panel)}
+.band.tint{background:var(--sage)}
 .band h2{font-size:clamp(1.6rem,3.6vw,2.3rem);margin-bottom:10px}
 .band .sub{color:var(--soft);max-width:36em;margin:0 0 32px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 @media (max-width:760px){.two{grid-template-columns:1fr}}
-.stat{background:var(--ground);border-radius:12px;padding:26px}
+.stat{background:var(--panel);border-radius:12px;padding:26px}
 .stat .n{font:600 3rem/1 var(--serif);color:var(--blue);margin-bottom:10px}
 .stat p{margin:0 0 8px}
 .stat small{color:var(--soft)}
@@ -162,11 +162,11 @@ main{max-width:none;padding:0}
 .step h3{font-size:1.25rem;margin-bottom:6px}
 .step p{margin:0 0 12px;color:var(--soft);font-size:.95rem}
 .step u{color:var(--blue);text-underline-offset:3px;font-weight:500;font-size:.95rem}
-.cta-band{background:var(--blue);color:#fff;border-radius:16px;padding:40px;display:flex;gap:20px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.cta-band{background:var(--sage);color:var(--ink);border-radius:16px;padding:40px;display:flex;gap:20px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .cta-band h2{font-size:1.7rem;margin:0}
-.cta-band p{margin:6px 0 0;opacity:.9}
-.cta-band .btn{background:#fff;color:var(--blue-deep);border-color:#fff}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .cta-band{background:#2b4152;color:#eaeef2}:root:not([data-theme="light"]) .cta-band .btn{background:#eaeef2;color:#142029}}
+.cta-band p{margin:6px 0 0;color:var(--soft)}
+.cta-band .btn{background:var(--blue);color:#fff;border-color:var(--blue)}
+@media (prefers-color-scheme:dark){}
 footer.site{border-top:1px solid var(--line);margin-top:0;padding:40px 0 28px;font-size:.92rem;color:var(--soft)}
 .fcols{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:28px}
 @media (max-width:760px){.fcols{grid-template-columns:1fr}}
@@ -174,6 +174,14 @@ footer.site h4{font:600 .95rem var(--sans);color:var(--ink);margin:0 0 8px}
 footer.site a{color:var(--soft);display:block;padding:3px 0}
 footer.site p{margin:0 0 8px}
 .small-print{border-top:1px solid var(--line);margin-top:24px;padding-top:16px;font-size:.82rem}
+.res{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:640px){.res{grid-template-columns:1fr}}
+.res a{display:block;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:var(--ground)}
+.res a:hover{border-color:var(--blue)}
+.res b{display:block;color:var(--blue);font-weight:500}
+.res span{display:block;color:var(--soft);font-size:.9rem;margin-top:2px}
+.faq details{background:var(--ground)}
+dl.words{margin:0}dl.words dt{font-weight:600;margin-top:12px}dl.words dd{margin:2px 0 0;color:var(--soft)}
 </style>
 </head>
 <body>
@@ -181,7 +189,7 @@ footer.site p{margin:0 0 8px}
 
 <header class="site"><div class="wrap hbar">
   <a class="mark" href="#home"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="var(--blue)"/><path d="M6 23 C11 23 12 12 16 12 C20 12 21 21 26 21" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><circle cx="16" cy="12" r="2.6" fill="#fff"/></svg>ProofLine</a>
-  <nav id="nav" aria-label="Pages"><a href="#home">Home</a><a href="#check">Keep my coverage</a><a href="#letter">Letters</a><a href="#doctor">Find a doctor</a><a href="#help">Get help</a></nav>
+  <nav id="nav" aria-label="Pages"><a href="#home">Home</a><a href="#check">Keep my coverage</a><a href="#letter">Letters</a><a href="#doctor">Find a doctor</a><a href="#help">Help</a></nav>
   <a class="btn small cta" href="#check" style="text-decoration:none">Check my coverage</a>
   <button class="sz" id="sz" aria-label="Change text size">Aa Bigger text</button>
 </div></header>
@@ -236,6 +244,17 @@ footer.site p{margin:0 0 8px}
       <a class="step" href="#check"><svg viewBox="0 0 40 40"><rect x="8" y="5" width="24" height="30" rx="3"/><path d="M14 15l3 3 6-6M14 26h12"/></svg><h3>Find out if you keep your coverage</h3><p>Answer a few questions, one at a time. You can say “not sure.” You see the rule behind every answer.</p><u>Start the check</u></a>
       <a class="step" href="#letter"><svg viewBox="0 0 40 40"><rect x="5" y="9" width="30" height="22" rx="3"/><path d="M6 11l14 11 14-11"/></svg><h3>Understand a letter, or write one</h3><p>Paste a letter to have it explained, with the deadline. Or write to Medicaid, your plan or your boss and show you qualify.</p><u>Open letters</u></a>
       <a class="step" href="#doctor"><svg viewBox="0 0 40 40"><path d="M20 35s-11-9-11-18a11 11 0 0 1 22 0c0 9-11 18-11 18z"/><circle cx="20" cy="17" r="4"/></svg><h3>Get to a doctor</h3><p>Keep a record of every call you make. If the plan’s list is wrong, you have proof to show.</p><u>Track my calls</u></a>
+    </div>
+  </div></div>
+
+  <div class="band"><div class="wrap">
+    <h2>Questions people ask</h2>
+    <p class="sub">Short answers. <a href="#help">More questions and plain-word definitions</a></p>
+    <div class="faq" style="max-width:720px">
+      <details><summary>Does ProofLine decide if I keep Medicaid?</summary><div><p>No. Your state decides. ProofLine shows where you may stand and which rule it comes from, and a person should confirm before you rely on it.</p></div></details>
+      <details><summary>What counts toward the 80 hours?</summary><div><p>Paid work, volunteering, a job training program and, in some cases, school. Your state sets the details, so ask your Medicaid office.</p></div></details>
+      <details><summary>What if I already got a letter?</summary><div><p>Find the deadline first and write it down. Then paste the letter into <a href="#letter">Letters</a> to have it explained, and call the number on it before the deadline.</p></div></details>
+      <details><summary>Is it free? Do you keep my information?</summary><div><p>It is free. Your hours and call log stay in your own browser. There are no accounts.</p></div></details>
     </div>
   </div></div>
 
@@ -355,13 +374,40 @@ footer.site p{margin:0 0 8px}
 
 <!-- HELP -->
 <section class="view stack" id="v-help">
-  <div class="pagehead"><h1>Talk to a person</h1><p>These are real places where a person can help.</p></div>
+  <div class="pagehead"><h1>Help and resources</h1><p>Places where a real person can help, official websites, and plain-word answers.</p></div>
   <div class="help"><b>In danger or in crisis?</b> Call 911 for danger. Call or text 988 for the Suicide and Crisis Lifeline.</div>
-  <div class="card"><h3>Local help</h3><ul class="steps">
+  <div class="card"><h3>Talk to a person</h3><ul class="steps">
     <li><b>Call 211.</b> It is free. Ask for a health benefits helper or legal aid near you.</li>
-    <li><b>Your state Medicaid office.</b> The phone number is on the back of your Medicaid card and on your state’s Medicaid website.</li>
+    <li><b>Your state Medicaid office.</b> The number is on the back of your Medicaid card and on your state’s Medicaid website.</li>
     <li><b>Your health plan.</b> The member services number is on your plan card.</li>
     <li><b>A community health center.</b> Many have staff who help with Medicaid paperwork.</li></ul></div>
+  <div><h2 style="font-size:1.3rem;margin-bottom:10px">Official websites</h2>
+    <div class="res">
+      <a href="https://www.medicaid.gov/about-us/beneficiary-resources/index.html" target="_blank" rel="noopener"><b>Find your state Medicaid office</b><span>Medicaid.gov. Links and phone numbers by state.</span></a>
+      <a href="https://findahealthcenter.hrsa.gov/" target="_blank" rel="noopener"><b>Find a health center near you</b><span>HRSA. Centers that see patients with Medicaid.</span></a>
+      <a href="https://www.lsc.gov/about-lsc/what-legal-aid/get-legal-help" target="_blank" rel="noopener"><b>Find free legal help</b><span>Legal Services Corporation. Search by address.</span></a>
+      <a href="https://telehealth.hhs.gov/" target="_blank" rel="noopener"><b>Visits by video or phone</b><span>Telehealth.HHS.gov. How telehealth works for patients.</span></a>
+      <a href="https://www.ruralhealthinfo.org/" target="_blank" rel="noopener"><b>Rural health information</b><span>Rural Health Information Hub. Programs and help in rural areas.</span></a>
+      <a href="https://www.211.org/" target="_blank" rel="noopener"><b>211 local help</b><span>Food, housing, health and benefits help near you.</span></a>
+      <a href="https://healthlaw.org/" target="_blank" rel="noopener"><b>National Health Law Program</b><span>Guides on Medicaid rights for the public.</span></a>
+      <a href="https://988lifeline.org/" target="_blank" rel="noopener"><b>988 Suicide and Crisis Lifeline</b><span>Call or text 988, any time.</span></a>
+    </div>
+    <p class="note" style="margin-top:10px">These links leave ProofLine. We do not run these sites.</p></div>
+  <div><h2 style="font-size:1.3rem;margin-bottom:6px">Words explained</h2>
+    <div class="card"><dl class="words">
+      <dt>Work requirement</dt><dd>A rule that many adults on Medicaid show 80 hours a month of work, volunteering, job training or school, unless they are exempt. Dates and details can differ by state.</dd>
+      <dt>Exempt</dt><dd>You do not have to meet the requirement because of your situation. Examples include being medically frail, pregnant, caring for a child 13 or younger, or being a veteran with a 100% disability rating.</dd>
+      <dt>Renewal</dt><dd>When your state checks that you still qualify. Letters about this often have deadlines.</dd>
+      <dt>Appeal or fair hearing</dt><dd>A way to ask for a decision to be looked at again. The letter says how and by when.</dd>
+      <dt>Managed care plan</dt><dd>A private health plan that your state pays to run your Medicaid coverage. It has its own list of doctors.</dd>
+      <dt>Provider directory</dt><dd>The plan’s list of doctors and clinics. It is sometimes out of date.</dd>
+      <dt>Caseworker</dt><dd>A person at the state office who handles your case.</dd>
+      <dt>Telehealth</dt><dd>A doctor visit by video or phone.</dd></dl></div></div>
+  <div><h2 style="font-size:1.3rem;margin-bottom:6px">More questions</h2><div class="faq">
+    <details><summary>What if I miss a deadline?</summary><div><p>Call the number on the letter right away. Say you got the letter late or had a problem, and ask what you can still do. Ask for the answer in writing and write down the date and who you spoke to.</p></div></details>
+    <details><summary>What if the check says I am short on hours?</summary><div><p>That is not the end. Ask a caseworker to look for an exemption you may have missed. A legal aid office can help for free if you qualify.</p></div></details>
+    <details><summary>What if my doctor’s office will not take new patients?</summary><div><p>Ask your plan for a care coordinator. Ask a community health center near you, and ask whether a video visit is covered. Keep a record of each call on the <a href="#doctor">Find a doctor</a> page.</p></div></details>
+    <details><summary>Is this legal or medical advice?</summary><div><p>No. ProofLine is a student project that explains rules in plain words. For your own case, ask your state Medicaid office, a legal aid office or a caseworker.</p></div></details></div></div>
   <div class="card"><h3>Keep these in one folder</h3><ul class="steps"><li>Every letter, with the date you got it written on top</li><li>Your hours log and any pay stubs</li><li>Your call log</li><li>A note of every phone call: date, time, name, what they said</li></ul></div>
 </section>
 
@@ -392,7 +438,7 @@ footer.site p{margin:0 0 8px}
   <div class="fcols">
     <div><a class="mark" href="#home" style="display:inline-flex;margin-bottom:8px">ProofLine</a><p>A plain-language helper for people on Medicaid. It does not decide your coverage. Your state does.</p></div>
     <div><h4>Use it</h4><a href="#check">Keep my coverage</a><a href="#letter">Letters</a><a href="#doctor">Find a doctor</a><a href="#about">How it works</a></div>
-    <div><h4>Need a person?</h4><p>Call <b>211</b> for local help.</p><p>Call or text <b>988</b> in a crisis. Call 911 in danger.</p><a href="#help">More ways to get help</a></div>
+    <div><h4>Need a person?</h4><p>Call <b>211</b> for local help.</p><p>Call or text <b>988</b> in a crisis. Call 911 in danger.</p><a href="#help">Help and resources</a></div>
   </div>
   <p class="small-print">A student project for the Presidential SI Challenge. A prototype, not a state agency, a lawyer or a health plan. The people, clinics and numbers in the examples are made up.</p>
 </div></footer>
