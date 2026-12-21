@@ -216,10 +216,17 @@
 
   // ======================= EXPLAIN A LETTER =======================
   const EXAMPLE = "NOTICE OF ACTION. Dear Member: We have not received the information we asked for about your community engagement hours. Your Medicaid coverage will end on February 28, 2027 unless we receive proof of your hours or proof that you qualify for an exemption. Send documents to the address above or call member services. If you disagree with this decision you may ask for a fair hearing within 90 days of the date of this notice.";
+  const RECORDED = { kind: "coverage_ending", urgency: "urgent", summary: "Medicaid says it has not received proof of your work hours. Your coverage will end on February 28, 2027 unless you send proof of your hours or proof that you are exempt.", deadline: "February 28, 2027", deadlineQuote: "February 28, 2027", whatToDo: ["Write February 28, 2027 on a calendar now.", "Gather proof of your hours, such as pay stubs or a signed note from a volunteer coordinator. Or gather proof that you are exempt.", "Send the documents to the address on the letter, or call member services and ask how to send them.", "Keep a copy of everything and write down the date you sent it."], whatTheyWant: ["Proof of your community engagement hours", "Or proof that you qualify for an exemption"], canAppeal: true, askTheOffice: ["Will my coverage continue if I ask for a fair hearing?", "Can you confirm in writing that you received my documents?"] };
   $("lex").addEventListener("click", () => { $("ltext").value = EXAMPLE; });
   $("lgo").addEventListener("click", async () => {
     const text = $("ltext").value.trim(); if (!text) return $("ltext").focus();
-    crisisCheck(text); const out = $("lout"); out.classList.remove("hide"); out.textContent = ""; out.appendChild(el("p", "Reading your letter…", "note"));
+    crisisCheck(text); const out = $("lout"); out.classList.remove("hide"); out.textContent = "";
+    if (!aiReady()) {
+      if (norm(text) === norm(EXAMPLE)) { renderLetter(RECORDED, text); out.insertBefore(el("div", "Recorded example. This answer was written ahead of time for the example letter. It shows the kind of answer the live AI explainer gives. For your own letter, use the five-step checklist below.", "notice warn"), out.firstChild); }
+      else out.appendChild(el("div", "The live explainer is off on this public site. Use the example letter to see a recorded example, or use the five-step checklist below.", "notice warn"));
+      return;
+    }
+    out.appendChild(el("p", "Reading your letter…", "note"));
     $("lgo").disabled = true;
     try {
       const j = await askJson("letter", { text, lang: window.PL_I18N && PL_I18N.lang !== "en" ? PL_I18N.name() : null }); renderLetter(j, text);
@@ -265,7 +272,7 @@
   function callSummary() {
     if (!clog.length) return "";
     const c = (r) => clog.filter((e) => e.res === r).length;
-    const parts = []; RES.forEach(([v, label]) => { if (c(v)) parts.push(c(v) + " " + label.toLowerCase()); });
+    const parts = []; RES.forEach(([v, label]) => { if (c(v)) parts.push(c(v) + " " + label.toLowerCase().replace("medicaid", "Medicaid")); });
     const waits = clog.filter((e) => e.wk).map((e) => e.wk);
     return "I called " + clog.length + " providers from my plan's directory. Results: " + parts.join("; ") + "." + (waits.length ? " Longest wait offered: " + Math.max(...waits) + " weeks." : "");
   }
@@ -325,10 +332,26 @@
     clog.forEach((e, i) => { const tr = document.createElement("tr"); [e.d || "-", e.name, lab[e.res] + (e.wk ? " (" + e.wk + " wk)" : "")].forEach((x) => tr.appendChild(el("td", x)));
       const td = document.createElement("td"); const b = el("button", "Remove", "btn small ghost"); b.setAttribute("aria-label", "Remove call to " + e.name); b.addEventListener("click", () => { clog.splice(i, 1); drawCalls(); }); td.appendChild(b); tr.appendChild(td); tb.appendChild(tr); });
     $("csum").textContent = clog.length ? callSummary() : "";
-    store.set("pl-calls", clog); ctxNote();
+    store.set("pl-calls", clog); ctxNote(); drawProof();
   }
   $("cadd").addEventListener("click", () => { const n = $("cname").value.trim(); if (!n) return $("cname").focus(); clog.push({ name: n.slice(0, 80), res: $("cres").value, wk: Number($("cwk").value) || 0, d: $("cdate").value.trim() }); $("cname").value = ""; $("cwk").value = ""; drawCalls(); });
   $("cletter").addEventListener("click", () => { pickType("network"); go("write"); });
+  const SAMPLE_CALLS = [["Dr. A. Rahman, Psychiatry", "disconnected", 0, "Dec 2"], ["Valley Behavioral Health", "nomedicaid", 0, "Dec 2"], ["Dr. L. Ortiz, Psychiatry", "retired", 0, "Dec 3"], ["Ridge Family Counseling", "longwait", 28, "Dec 3"], ["Dr. P. Nguyen, NP", "noanswer", 0, "Dec 4"], ["Hillcrest Clinic", "referral", 0, "Dec 5"], ["Dr. M. Becker, Psychiatry", "nomedicaid", 0, "Dec 8"], ["Riverside Wellness", "longwait", 31, "Dec 8"]];
+  $("cexample").addEventListener("click", () => { clog = SAMPLE_CALLS.map(([name, res, wk, d]) => ({ name, res, wk, d })); drawCalls(); });
+  $("cclear").addEventListener("click", () => { clog = []; drawCalls(); });
+  function drawProof() {
+    const box = $("proof"), card = $("proofcard"); box.textContent = ""; card.classList.toggle("hide", !clog.length); if (!clog.length) return;
+    const open = clog.filter((c) => c.res === "open").length, waits = clog.filter((c) => c.wk).map((c) => c.wk), bad = clog.length - open;
+    const hd = el("div", null, "proofhead");
+    [[clog.length, "providers called"], [open, "could see me soon"], [bad, "could not"], [waits.length ? Math.max(...waits) + " wk" : "none", "longest wait offered"]].forEach(([n, t]) => { const s = el("div", null, "stat"); s.append(el("b", String(n)), el("span", t)); hd.appendChild(s); });
+    box.appendChild(hd);
+    const tw = el("div", null, "tw"), t = document.createElement("table"), th = document.createElement("thead"), hr = document.createElement("tr");
+    ["Date", "Provider from the plan list", "Result"].forEach((x) => hr.appendChild(el("th", x))); th.appendChild(hr); t.appendChild(th);
+    const tb = document.createElement("tbody"); clog.forEach((e) => { const tr = document.createElement("tr"); [e.d || "-", e.name, lab[e.res] + (e.wk ? " (" + e.wk + " wk)" : "")].forEach((x) => tr.appendChild(el("td", x))); tb.appendChild(tr); });
+    t.appendChild(tb); tw.appendChild(t); box.appendChild(tw);
+    box.appendChild(el("p", open ? "At least one provider could see you. Try that office before you write a request." : "No provider on the plan list could see you in a timely way. Federal rule 42 C.F.R. 438.206(b)(4) says a Medicaid managed care plan must cover a needed service out of network, adequately and in a timely way, when its network cannot provide it. Your proof file is the evidence for that request.", "prooflaw"));
+  }
+  $("cprint").addEventListener("click", () => { document.body.classList.add("pp"); window.print(); setTimeout(() => document.body.classList.remove("pp"), 500); });
   drawCalls();
 
   // simulation (collapsed)
@@ -362,7 +385,7 @@
     if (!sampleFn && /^https?:$/.test(location.protocol)) {
       try { const r = await fetch("/api/ai"); const j = r.ok ? await r.json() : null; apiOk = !!(j && j.ok); } catch (e) { apiOk = false; }
     }
-    if (aiReady()) { $("modeSay").classList.remove("hide"); $("modes").classList.remove("hide"); } else { $("lno").classList.remove("hide"); $("lgo").disabled = true; const d = document.querySelector("#v-letter details"); if (d) d.open = true; }
+    if (aiReady()) { $("modeSay").classList.remove("hide"); $("modes").classList.remove("hide"); } else { $("lno").classList.remove("hide"); const d = document.querySelector("#v-letter details"); if (d) d.open = true; }
     attachMic($("mic"), $("story")); attachMic($("mic2"), $("ltext")); attachMic($("mic3"), $("wdet"));
   })();
 })();

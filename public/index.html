@@ -194,6 +194,13 @@ footer.site p{margin:0 0 8px}
 @media (max-width:860px){.gap{grid-template-columns:1fr;padding:18px}.gap .pill{justify-self:start}}
 dl.words{margin:0}dl.words dt{font-weight:600;margin-top:12px}dl.words dd{margin:2px 0 0;color:var(--soft)}
 .mark .wm{font:500 1.45rem/1 var(--serif);letter-spacing:-.01em;color:var(--ink)}.mark .wm b{font-weight:700;color:var(--blue-deep)}
+
+.proofhead{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 14px}
+.proofhead .stat{flex:1 1 120px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.proofhead .stat b{display:block;font-family:var(--serif);font-size:1.7rem;line-height:1.1}
+.proofhead .stat span{font-size:.9rem;color:var(--soft)}
+.prooflaw{border-left:4px solid var(--blue);background:var(--info-bg);padding:10px 14px;border-radius:0 10px 10px 0;margin:14px 0 0}
+@media print{body.pp header.site,body.pp footer,body.pp #langnote,body.pp .view:not(#v-doctor),body.pp #v-doctor>*:not(#proofcard),body.pp #proofcard .row,body.pp #proofcard .note{display:none!important}body.pp #proofcard{border:0;box-shadow:none}}
 </style>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='10' fill='%233f6079'/%3E%3Cpath d='M6 20H12L16 25L30 10' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 </head>
@@ -346,6 +353,7 @@ dl.words{margin:0}dl.words dt{font-weight:600;margin-top:12px}dl.words dd{margin
     <div class="row" style="flex-wrap:nowrap;align-items:flex-start"><textarea id="ltext" placeholder="Paste or type the letter here. Leave out your name, member ID and Social Security number."></textarea><button class="mic hide" id="mic2" aria-pressed="false" aria-label="Speak"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V22h2v-3.08A7 7 0 0 0 19 12h-2z"/></svg></button></div>
     <div class="row" style="margin-top:12px"><button class="btn" id="lgo">Explain this letter</button><button class="btn ghost small" id="lex">Use an example letter</button></div>
     <p class="note hide" id="lno" style="margin:10px 0 0">The AI explainer is not switched on in this version of the site. Use the five-step checklist below, or <a href="#help">talk to a person</a>.</p>
+    <p class="note hide" id="lno2" style="margin:6px 0 0">Want to see what the explainer does? Press “Use an example letter”, then “Explain this letter”.</p>
   </div>
   <div id="lout" class="stack hide"></div>
   <details><summary>If you cannot use the explainer, check these five things</summary><div><ol class="steps">
@@ -388,7 +396,12 @@ dl.words{margin:0}dl.words dt{font-weight:600;margin-top:12px}dl.words dd{margin
       <button class="btn" id="cadd">Add call</button></div>
     <div class="tw" style="margin-top:10px"><table><thead><tr><th>Date</th><th>Who</th><th>What happened</th><th></th></tr></thead><tbody id="clog"></tbody></table></div>
     <p class="note" id="csum" style="margin:10px 0 0"></p>
-    <div class="row" style="margin-top:10px"><button class="btn" id="cletter">Write a letter using my calls</button></div></div>
+    <div class="row" style="margin-top:10px"><button class="btn small ghost" id="cexample">Fill in 8 example calls (invented)</button><button class="btn small ghost" id="cclear">Clear my calls</button></div></div>
+  <div class="card hide" id="proofcard"><h3>Your proof file</h3>
+    <p class="note" style="margin:0 0 12px">This page turns your calls into one record you can send with a request. It is built from what you typed above.</p>
+    <div id="proof"></div>
+    <div class="row" style="margin-top:14px"><button class="btn" id="cletter">Write the request letter</button><button class="btn ghost" id="cprint">Print or save as PDF</button></div>
+    <p class="note" style="margin:10px 0 0">You sign and send it yourself. The plan decides. A person at legal aid or a community health center can check it first.</p></div>
   <div class="card"><h3>Other places to try</h3><ul class="steps">
     <li>Ask your plan for a care coordinator or a case manager. Ask them to find you an appointment.</li>
     <li>Ask if a community health center near you sees patients with Medicaid.</li>
