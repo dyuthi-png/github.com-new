@@ -12,8 +12,8 @@
   --blue:#4f7390; --blue-deep:#3f6079; --info-bg:#eff4f7;
   --amber:#cdb774; --amber-bg:#faf5e4; --amber-ink:#53471f;
   --red:#b0746b; --red-bg:#f8eeec; --green:#6a9680; --green-bg:#eef5f1;
-  --serif:Georgia,"Times New Roman",serif;
-  --sans:"Segoe UI",system-ui,-apple-system,Roboto,Verdana,sans-serif;
+  --serif:Georgia,"Times New Roman","Songti SC","Noto Serif CJK SC",serif;
+  --sans:"Segoe UI",system-ui,-apple-system,Roboto,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",Verdana,sans-serif;
   --fs:18;
 }
 
@@ -110,20 +110,20 @@ summary{cursor:pointer;padding:14px 0;font-weight:500}
 details>div{padding:0 0 16px}
 .help{background:var(--panel);border-radius:10px;padding:14px 16px;font-size:.95rem}
 .back{background:none;border:0;color:var(--blue);text-decoration:underline;cursor:pointer;padding:8px 0;font-size:.95rem}
-.sz{background:none;border:0;color:var(--blue);text-decoration:underline;cursor:pointer;font-size:.88rem;padding:6px 0}
+.sz{background:var(--ground);border:1px solid var(--line);border-radius:8px;color:var(--blue-deep);cursor:pointer;font-size:.88rem;padding:7px 10px;white-space:nowrap}
 
 :root{--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;--sage:#f0f6f3;--sage-deep:#dbe7df}
 
 .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
 header.site{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--ground) 94%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
-.hbar{display:flex;align-items:center;gap:8px 22px;flex-wrap:wrap;padding-top:12px;padding-bottom:12px}
+.hbar{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;padding-top:12px;padding-bottom:12px}
 .mark{display:flex;align-items:center;gap:9px;font:600 1.35rem/1 var(--serif);color:var(--ink);text-decoration:none}
-.mark svg{width:30px;height:30px}
-#nav{display:flex;flex-wrap:wrap;gap:2px 20px;margin-left:auto}
+.mark svg{width:36px;height:36px}
+#nav{display:flex;flex-wrap:wrap;gap:2px 16px;margin-left:auto}
 #nav a{color:var(--soft);text-decoration:none;font-size:.95rem;padding:6px 0;border-bottom:2px solid transparent}
 #nav a:hover{color:var(--ink)}
 #nav a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--blue)}
-.hbar .sz{margin-left:0}
+.hbar .sz{margin-left:0}.hbar .cta{display:none}
 @media (max-width:820px){#nav{order:3;margin-left:0;width:100%}.hbar .cta{display:none}.hbar .sz{margin-left:auto}}
 main{max-width:none;padding:0}
 .view:not(#v-home){max-width:720px;margin:0 auto;padding:36px 20px 28px}
@@ -180,18 +180,34 @@ footer.site p{margin:0 0 8px}
 .res b{display:block;color:var(--blue);font-weight:500}
 .res span{display:block;color:var(--soft);font-size:.9rem;margin-top:2px}
 .faq details{background:var(--ground)}
+
+#hdrlang select{font:inherit;font-size:.9rem;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--ground);color:var(--ink);max-width:130px}
+.langnote{background:var(--amber-bg);color:var(--amber-ink);font-size:.88rem;padding:9px 0;border-bottom:1px solid var(--line)}
+.pill{display:inline-block;font-size:.82rem;font-weight:500;border-radius:99px;padding:3px 11px;white-space:nowrap}
+.pill.ok{background:var(--green-bg);color:#2f5a45}.pill.demo{background:var(--amber-bg);color:var(--amber-ink)}.pill.todo{background:var(--ground);color:var(--soft);border:1px solid var(--line)}
+.gaps{margin-top:8px;background:var(--ground);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.gap{display:grid;grid-template-columns:1.05fr 1.5fr 1.7fr auto;gap:8px 22px;padding:20px 24px;border-top:1px solid var(--line);align-items:start}
+.gap:first-child{border-top:0}
+.gap h3{font-size:1.08rem;margin:0}
+.gap p{margin:0;font-size:.95rem}
+.gap .today{color:var(--soft)}
+@media (max-width:860px){.gap{grid-template-columns:1fr;padding:18px}.gap .pill{justify-self:start}}
 dl.words{margin:0}dl.words dt{font-weight:600;margin-top:12px}dl.words dd{margin:2px 0 0;color:var(--soft)}
+.mark .wm{font:500 1.45rem/1 var(--serif);letter-spacing:-.01em;color:var(--ink)}.mark .wm b{font-weight:700;color:var(--blue-deep)}
 </style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='10' fill='%233f6079'/%3E%3Cpath d='M6 20H12L16 25L30 10' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 </head>
 <body>
 
 
 <header class="site"><div class="wrap hbar">
-  <a class="mark" href="#home"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="var(--blue)"/><path d="M6 23 C11 23 12 12 16 12 C20 12 21 21 26 21" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><circle cx="16" cy="12" r="2.6" fill="#fff"/></svg>ProofLine</a>
+  <a class="mark" href="#home" aria-label="ProofLine home"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#3f6079"/><rect x="1.5" y="1.5" width="33" height="33" rx="8.5" fill="none" stroke="#fff" stroke-opacity=".18"/><path d="M6 20 H12 L16 25 L30 10" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="20" r="2.2" fill="#cfe3d6"/></svg><span class="wm">Proof<b>Line</b></span></a>
   <nav id="nav" aria-label="Pages"><a href="#home">Home</a><a href="#check">Keep my coverage</a><a href="#letter">Letters</a><a href="#doctor">Find a doctor</a><a href="#help">Help</a></nav>
   <a class="btn small cta" href="#check" style="text-decoration:none">Check my coverage</a>
+  <div id="hdrlang"><select id="lang" aria-label="Language"></select></div>
   <button class="sz" id="sz" aria-label="Change text size">Aa Bigger text</button>
 </div></header>
+<div id="langnote" class="langnote hide" role="note"><div class="wrap">This page was translated with AI and has not been checked by a native speaker. If something is unclear, rely on the English version. You can ask your Medicaid office or your health plan for a free interpreter.</div></div>
 
 <main>
 <div id="crisis" class="notice crisis hide" role="alert" style="margin-bottom:18px"><b>You are not alone. Call or text 988 now.</b><br>The 988 Suicide and Crisis Lifeline is free and open all day and night. If you are in danger right now, call 911.</div>
@@ -237,6 +253,20 @@ dl.words{margin:0}dl.words dt{font-weight:600;margin-top:12px}dl.words dd{margin
   </div></div>
 
   <div class="band tint"><div class="wrap">
+    <h2>Six gaps, and what ProofLine does about each</h2>
+    <p class="sub">Where the system fails people today, and how much of the fix exists so far.</p>
+    <div class="gaps">
+      <div class="gap"><h3>Nobody tells you if the rule applies to you</h3><p class="today">The work rule has about ten exemptions, and most people do not know which one fits them.</p><p>ProofLine asks a few questions, then shows the rule and the page behind each answer.</p><span class="pill ok">Works now</span></div>
+      <div class="gap"><h3>Proving your hours is hard</h3><p class="today">People must show 80 hours a month, often with no simple way to keep track.</p><p>ProofLine keeps an hours log and drafts a letter to report hours or ask a boss to sign. It does not send anything to the state.</p><span class="pill ok">Works now</span></div>
+      <div class="gap"><h3>Letters are long and deadlines get missed</h3><p class="today">A notice can be dense, and one missed date can end coverage.</p><p>ProofLine explains a letter in plain words and pulls out the deadline. A five-step checklist works for everyone.</p><span class="pill demo">Explainer needs the AI helper</span></div>
+      <div class="gap"><h3>Doctors on the list are not really there</h3><p class="today">A federal review found that 28% of mental health providers listed by Medicaid managed care plans gave care to none of the plan’s members.</p><p>ProofLine turns each failed call into a record, then drafts a letter asking the plan to cover care outside its network.</p><span class="pill ok">Works now</span></div>
+      <div class="gap"><h3>Nobody sees which counties have no care</h3><p class="today">Each person only sees their own calls, so the pattern stays hidden.</p><p>ProofLine would show a county map built from verified calls.</p><span class="pill demo">Sample data only</span></div>
+      <div class="gap"><h3>Language, reading level and no computer</h3><p class="today">Many people read little English, or only have a phone.</p><p>ProofLine uses plain words, five languages, large text and read aloud. A phone line is the next step.</p><span class="pill todo">Phone line not built</span></div>
+    </div>
+    <p class="note" style="margin-top:12px">ProofLine does not decide your coverage and does not file anything with your state. It helps you understand, prepare and keep proof.</p>
+  </div></div>
+
+  <div class="band"><div class="wrap">
     <h2>How ProofLine helps</h2>
     <p class="sub">Three steps. Start with the first one, or jump to what you need.</p>
     <div class="steps3">
@@ -246,7 +276,7 @@ dl.words{margin:0}dl.words dt{font-weight:600;margin-top:12px}dl.words dd{margin
     </div>
   </div></div>
 
-  <div class="band"><div class="wrap">
+  <div class="band tint"><div class="wrap">
     <h2>Questions people ask</h2>
     <p class="sub">Short answers. <a href="#help">More questions and plain-word definitions</a></p>
     <div class="faq" style="max-width:720px">
@@ -338,7 +368,7 @@ dl.words{margin:0}dl.words dt{font-weight:600;margin-top:12px}dl.words dd{margin
   <div class="card hide" id="wout"><h3>3. Your draft</h3>
     <textarea id="letter" class="letter"></textarea>
     <div class="row" style="margin-top:12px"><button class="btn" id="wcopy">Copy</button><button class="btn small ghost" id="wshort">Make it shorter</button><button class="btn small ghost" id="wsimple">Make it simpler</button><button class="btn small ghost" id="wes">Spanish version</button><button class="btn small ghost" id="wsay">Read aloud</button><span class="note" id="wmsg"></span></div>
-    <div id="wesbox" class="hide" style="margin-top:12px"><label for="letter2">Spanish version</label><textarea id="letter2" class="letter" style="min-height:200px"></textarea><p class="note">You can ask the office for free language help. Send the English version unless they say Spanish is fine.</p></div>
+    <div id="wesbox" class="hide" style="margin-top:12px"><label for="letter2">Spanish version</label><textarea id="letter2" class="letter" style="min-height:200px"></textarea><p class="note">You can ask the office for free language help. Send the English version unless they say another language is fine.</p></div>
     <div class="notice warn" style="margin-top:12px"><b>Before you send it.</b> Fill the [brackets]. Read every line. Ask a caseworker or advocate to read it. The office decides, not ProofLine, and a letter cannot promise any result.</div></div>
 </section>
 
@@ -443,6 +473,8 @@ dl.words{margin:0}dl.words dt{font-weight:600;margin-top:12px}dl.words dd{margin
 </div></footer>
 
 <script src="rules.js"></script>
+<script src="translations.js"></script>
+<script src="i18n.js"></script>
 <script src="prompts.js"></script>
 <script src="data.js"></script>
 <script src="app.js"></script>

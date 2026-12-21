@@ -3,7 +3,7 @@
  * writes words. It never decides eligibility. */
 (function (root) {
   const scrub = (t) => String(t == null ? "" : t).replace(/\b\d{3}[- ]?\d{2}[- ]?\d{4}\b/g, "[removed]").replace(/\b\d{9,}\b/g, "[removed]").slice(0, 6000);
-  const EXTRACT = `Return ONLY a JSON object of facts. Use only what the person said. true/false/null: null means not said. Never decide eligibility.
+  const EXTRACT = `The person may write in any language. Return ONLY a JSON object of facts. Use only what the person said. true/false/null: null means not said. Never decide eligibility.
 Fields: age (number|null); medicare, pregnantOrPostpartum, formerFoster, americanIndian, childUnder14Caretaker, veteran100, snapOrTanf, sudTreatment, incarcerated3mo, educationHalfTime (bool|null);
 disabledCaregiver: null if not said, false if clearly not, else {"lives":bool,"relative":bool,"hours":number|null};
 frail: "documented" (a health condition AND evidence like a doctor's letter), "undocumented" (a health problem with no diagnosis or paperwork), "none", or null;
@@ -21,11 +21,13 @@ Return ONLY JSON: {"summary": "2 to 3 short sentences saying what this letter sa
 "appealQuote": exact words from the letter about appeal rights or null,
 "askTheOffice": ["2 or 3 short questions to ask when calling"]}`;
   const WRITE = `You write short, plain letters for a person on Medicaid who may have little experience with paperwork. Write at about a 6th grade reading level with short sentences and no legal jargon. Use only the facts given below. For anything missing, leave a [bracketed blank] such as [your name] or [date]. Never invent names, numbers, dates, deadlines, addresses or facts. You may cite only a rule that appears in the facts provided, using its exact citation. Do not promise any result. Ask for a written answer. Keep it under 250 words. Output only the letter, starting with [Date].`;
+  const LANGOK = ["Spanish", "Chinese (Simplified)", "Vietnamese", "Tagalog"];
+  const langLine = (l) => LANGOK.indexOf(l) >= 0 ? "\n\nWrite every text value (summary, deadline, whatTheyWant, whatToDo, askTheOffice) in " + l + " at a simple reading level. Copy deadlineQuote and appealQuote exactly as they appear in the letter, in the letter's own language. Keep the JSON keys, and the values of kind and urgency, in English." : "";
   const TASKS = { extract: 700, letter: 1200, write: 900, refine: 900 };
   function build(task, f) {
     f = f || {};
     if (task === "extract") return EXTRACT + '\n\nWhat the person said:\n"""\n' + scrub(f.text) + '\n"""';
-    if (task === "letter") return LETTER + '\n\nLetter:\n"""\n' + scrub(f.text) + '\n"""';
+    if (task === "letter") return LETTER + langLine(f.lang) + '\n\nLetter:\n"""\n' + scrub(f.text) + '\n"""';
     if (task === "write") return WRITE + "\n\nGOAL: " + scrub(f.goal) + "\nADDRESSED TO: " + scrub(f.to) + "\nWHAT THE PERSON SAID:\n" + (scrub(f.said) || "(nothing yet)") + "\n" + (f.callLog ? "CALL LOG (exact, do not change numbers): " + scrub(f.callLog) + "\n" : "") + "OTHER FACTS:\n" + (scrub(f.facts) || "(none)");
     if (task === "refine") return scrub(f.instr) + "\n\nKeep every [bracket], number, date and citation exactly as it is. Do not add facts. Output only the letter.\n\nLETTER:\n" + scrub(f.letter);
     throw new Error("unknown task");

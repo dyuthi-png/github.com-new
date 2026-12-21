@@ -52,7 +52,7 @@
   async function say(text) {
     const t = String(text || "").slice(0, 1900);
     if (tts) { try { await tts.speak(t, { rate: 0.95 }); return; } catch (e) {} }
-    try { if (window.speechSynthesis) { speechSynthesis.cancel(); speechSynthesis.speak(new SpeechSynthesisUtterance(t)); } } catch (e) {}
+    try { if (window.speechSynthesis) { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); if (window.PL_I18N) u.lang = PL_I18N.speech(); speechSynthesis.speak(u); } } catch (e) {}
   }
   function attachMic(btn, area) {
     if (!dict) return;
@@ -157,7 +157,7 @@
   function renderResult(r) {
     lastResult = r; $("result").classList.remove("hide");
     const s = SIGNS[r.status]; $("sign").className = "sign " + s[0]; $("sign-h").textContent = s[1]; $("sign-p").textContent = s[2];
-    $("why").textContent = r.why;
+    $("why").textContent = window.PL_I18N ? PL_I18N.why(r, facts) : r.why;
     const rb = $("rules"); rb.textContent = "";
     r.rules.forEach((x) => { const d = el("div", null, "rule"); d.append(el("b", x.title), el("span", x.text), el("small", x.cite)); rb.appendChild(d); });
     $("confirm").classList.toggle("hide", !["EXEMPT", "ADVOCATE_REVIEW", "MEETS"].includes(r.status));
@@ -180,7 +180,8 @@
     $("handtext").classList.add("hide");
     $("sign").scrollIntoView({ block: "start" });
   }
-  $("speak").addEventListener("click", () => lastResult && say($("sign-h").textContent + ". " + lastResult.why));
+  window.addEventListener("pl-lang", () => { if (lastResult && !$("result").classList.contains("hide")) $("why").textContent = PL_I18N.why(lastResult, facts); });
+  $("speak").addEventListener("click", () => lastResult && say($("sign-h").textContent + ". " + $("why").textContent));
   $("handoff").addEventListener("click", async () => {
     if (!lastResult) return;
     const L = ["ProofLine summary (prototype, not a decision)", "Outcome: " + $("sign-h").textContent, "Reason: " + lastResult.why, "Rules used:"].concat(lastResult.rules.map((r) => "- " + r.title + " (" + r.cite + ")")).concat(["Facts as understood:"]).concat(Object.keys(LABEL).filter((k) => facts[k] !== null && facts[k] !== undefined).map((k) => "- " + LABEL[k] + ": " + (typeof facts[k] === "object" ? JSON.stringify(facts[k]) : facts[k]))).concat(["A person needs to confirm before anyone relies on this."]);
@@ -221,7 +222,7 @@
     crisisCheck(text); const out = $("lout"); out.classList.remove("hide"); out.textContent = ""; out.appendChild(el("p", "Reading your letter…", "note"));
     $("lgo").disabled = true;
     try {
-      const j = await askJson("letter", { text }); renderLetter(j, text);
+      const j = await askJson("letter", { text, lang: window.PL_I18N && PL_I18N.lang !== "en" ? PL_I18N.name() : null }); renderLetter(j, text);
     } catch (e) { out.textContent = ""; out.appendChild(el("div", aiReady() ? FRIENDLY : "The explainer needs Claude, which is not available here. Use the checklist below, or go to Get help.", "notice warn")); }
     finally { $("lgo").disabled = false; }
   });
@@ -309,7 +310,7 @@
   }
   $("wshort").addEventListener("click", (e) => refine("Make this letter shorter, about two-thirds as long, without losing any request.", $("letter"), e.target));
   $("wsimple").addEventListener("click", (e) => refine("Rewrite this letter at a 4th to 5th grade reading level with very short sentences.", $("letter"), e.target));
-  $("wes").addEventListener("click", (e) => { $("wesbox").classList.remove("hide"); refine("Translate this letter into simple Spanish.", $("letter2"), e.target); });
+  $("wes").addEventListener("click", (e) => { $("wesbox").classList.remove("hide"); refine("Translate this letter into simple " + (window.PL_I18N && PL_I18N.lang !== "en" ? PL_I18N.name() : "Spanish") + ".", $("letter2"), e.target); });
   $("wsay").addEventListener("click", () => say($("letter").value));
   $("wcopy").addEventListener("click", async () => { try { await navigator.clipboard.writeText($("letter").value); $("wmsg").textContent = "Copied."; } catch (e) { $("letter").select(); $("wmsg").textContent = "Select the text and copy it."; } });
 
