@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="color-scheme" content="light">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ProofLine</title>
 <meta name="claude:search" content="ProofLine is a plain-language guide for people on Medicaid facing the 2027 work requirements. It checks one question at a time whether you may keep coverage, explains confusing letters, helps write letters and appeals, and keeps a log of calls to doctors who do not answer. It looks like a highway guide sign, green and white with amber warnings, with large type and a text-size button. Also called a Medicaid navigator or benefits helper. Prototype with invented example data.">
@@ -15,9 +16,7 @@
   --sans:"Segoe UI",system-ui,-apple-system,Roboto,Verdana,sans-serif;
   --fs:18;
 }
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --ink:#eaeef2;--soft:#a7b1bd;--ground:#12171d;--panel:#1c242d;--line:#35414d;--blue:#9db8cc;--blue-deep:#bfd2e0;--info-bg:#1d2a35;
-  --amber:#8a7536;--amber-bg:#2f2a17;--amber-ink:#e8dcae;--red:#d49a92;--red-bg:#33201d;--green:#8fb9a2;--green-bg:#1b2b24;color-scheme:dark}}
+
 html{font-size:calc(var(--fs)*1px);-webkit-text-size-adjust:100%}
 html[data-size="1"]{--fs:23}html[data-size="2"]{--fs:27}
 *{box-sizing:border-box}
@@ -40,7 +39,7 @@ b,strong{font-weight:600}
 .card p{margin:0 0 10px}.card p:last-child{margin-bottom:0}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .btn{border:2px solid var(--blue);background:var(--blue);color:#fff;border-radius:8px;padding:12px 20px;font:500 1rem/1.2 var(--sans);cursor:pointer;min-height:48px}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn{color:#142029}}
+
 .btn:hover{background:var(--blue-deep);border-color:var(--blue-deep)}
 .btn.ghost{background:transparent;color:var(--blue)}
 .btn.ghost:hover{background:var(--info-bg)}
@@ -114,7 +113,7 @@ details>div{padding:0 0 16px}
 .sz{background:none;border:0;color:var(--blue);text-decoration:underline;cursor:pointer;font-size:.88rem;padding:6px 0}
 
 :root{--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;--sage:#f0f6f3;--sage-deep:#dbe7df}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--sage:#18221e;--sage-deep:#22302a}}
+
 .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
 header.site{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--ground) 94%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
 .hbar{display:flex;align-items:center;gap:8px 22px;flex-wrap:wrap;padding-top:12px;padding-bottom:12px}
@@ -166,7 +165,7 @@ main{max-width:none;padding:0}
 .cta-band h2{font-size:1.7rem;margin:0}
 .cta-band p{margin:6px 0 0;color:var(--soft)}
 .cta-band .btn{background:var(--blue);color:#fff;border-color:var(--blue)}
-@media (prefers-color-scheme:dark){}
+
 footer.site{border-top:1px solid var(--line);margin-top:0;padding:40px 0 28px;font-size:.92rem;color:var(--soft)}
 .fcols{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:28px}
 @media (max-width:760px){.fcols{grid-template-columns:1fr}}
