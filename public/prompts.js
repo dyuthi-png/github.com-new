@@ -21,7 +21,7 @@ Return ONLY JSON: {"summary": "2 to 3 short sentences saying what this letter sa
 "appealQuote": exact words from the letter about appeal rights or null,
 "askTheOffice": ["2 or 3 short questions to ask when calling"]}`;
   const WRITE = `You write short, plain letters for a person on Medicaid who may have little experience with paperwork. Write at about a 6th grade reading level with short sentences and no legal jargon. Use only the facts given below. For anything missing, leave a [bracketed blank] such as [your name] or [date]. Never invent names, numbers, dates, deadlines, addresses or facts. You may cite only a rule that appears in the facts provided, using its exact citation. Do not promise any result. Ask for a written answer. Keep it under 250 words. Output only the letter, starting with [Date].`;
-  const LANGOK = ["Spanish", "Chinese (Simplified)", "Vietnamese", "Tagalog"];
+  const LANGOK = ["Spanish", "Chinese (Simplified)", "Vietnamese", "Tagalog", "Korean", "Russian"];
   const langLine = (l) => LANGOK.indexOf(l) >= 0 ? "\n\nWrite every text value (summary, deadline, whatTheyWant, whatToDo, askTheOffice) in " + l + " at a simple reading level. Copy deadlineQuote and appealQuote exactly as they appear in the letter, in the letter's own language. Keep the JSON keys, and the values of kind and urgency, in English." : "";
   const TASKS = { extract: 700, letter: 1200, write: 900, refine: 900 };
   function build(task, f) {

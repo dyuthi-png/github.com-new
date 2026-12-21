@@ -2,13 +2,15 @@
  * translations. A walker swaps text in place, and a MutationObserver translates what the app draws later.
  * Translations were written with AI and are NOT reviewed by native speakers. The page says so. */
 (function () {
-  const LANGS = [["en", "English", "English"], ["es", "Español", "Spanish"], ["zh", "中文", "Chinese (Simplified)"], ["vi", "Tiếng Việt", "Vietnamese"], ["tl", "Tagalog", "Tagalog"]];
+  const LANGS = [["en", "English", "English"], ["es", "Español", "Spanish"], ["zh", "中文", "Chinese (Simplified)"], ["vi", "Tiếng Việt", "Vietnamese"], ["tl", "Tagalog", "Tagalog"], ["ko", "한국어", "Korean"], ["ru", "Русский", "Russian"]];
   const COL = { es: 1, zh: 2, vi: 3, tl: 4 };
-  const SPEECH = { en: "en-US", es: "es-US", zh: "zh-CN", vi: "vi-VN", tl: "fil-PH" };
+  const SPEECH = { en: "en-US", es: "es-US", zh: "zh-CN", vi: "vi-VN", tl: "fil-PH", ko: "ko-KR", ru: "ru-RU" };
   const norm = (s) => String(s).replace(/\s+/g, " ").trim();
   const T = window.PL_TRANSLATIONS || { rows: [], why: {}, patterns: [] };
   const maps = {}; Object.keys(COL).forEach((l) => { maps[l] = new Map(); });
   T.rows.forEach((r) => { Object.keys(COL).forEach((l) => { if (r[COL[l]]) maps[l].set(norm(r[0]), r[COL[l]]); }); });
+
+  (T.rows || []).forEach((r, i) => { ["ko", "ru"].forEach((l) => { if (T.extra && T.extra[l] && T.extra[l][i]) { maps[l] = maps[l] || new Map(); maps[l].set(norm(r[0]), T.extra[l][i]); } }); });
 
   let lang = "en";
   const touched = new Set();           // elements we changed, so English can be put back

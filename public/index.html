@@ -12,8 +12,8 @@
   --blue:#4f7390; --blue-deep:#3f6079; --info-bg:#eff4f7;
   --amber:#cdb774; --amber-bg:#faf5e4; --amber-ink:#53471f;
   --red:#b0746b; --red-bg:#f8eeec; --green:#6a9680; --green-bg:#eef5f1;
-  --serif:Georgia,"Times New Roman","Songti SC","Noto Serif CJK SC",serif;
-  --sans:"Segoe UI",system-ui,-apple-system,Roboto,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",Verdana,sans-serif;
+  --serif:Georgia,"Times New Roman","Songti SC","Malgun Gothic","Apple SD Gothic Neo","Noto Serif CJK SC","Noto Serif CJK KR",serif;
+  --sans:"Segoe UI",system-ui,-apple-system,Roboto,"PingFang SC","Microsoft YaHei","Malgun Gothic","Apple SD Gothic Neo","Noto Sans CJK SC","Noto Sans CJK KR",Verdana,sans-serif;
   --fs:18;
 }
 
@@ -188,13 +188,18 @@ footer.site p{margin:0 0 8px}
 .gaps{margin-top:8px}
 .gaphead{font-size:1.15rem;margin:22px 0 10px}
 .gaphead:first-child{margin-top:4px}
-.gapgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}@media (max-width:720px){.gapgrid{grid-template-columns:1fr}}
+html[lang="ko"] body{word-break:keep-all}
+.tblwrap{overflow-x:auto;margin:0 0 6px}.glance{border-collapse:collapse;width:100%;background:#fff;border:1px solid var(--line);border-radius:8px}
+.glance th,.glance td{text-align:left;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line);line-height:1.4}.glance th{background:var(--ground);font-weight:600}
+.glance td:first-child{font-weight:600;width:28%}.glance td:last-child{width:24%}.glance .pill{white-space:normal}
+@media (max-width:720px){.glance th,.glance td{padding:9px 8px;font-size:.92rem}}
+.gapgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}@media (max-width:720px){.gapgrid{grid-template-columns:minmax(0,1fr)}}.gap{min-width:0;overflow-wrap:anywhere}
 .gap{display:flex;flex-direction:column;gap:6px;background:var(--ground);border:1px solid var(--line);border-radius:14px;padding:20px 22px}
 .gap h3{font-size:1.08rem;margin:0 0 4px}
 .gap p{margin:0 0 8px;font-size:.97rem}
 .gap .lbl{font-size:.85rem;color:var(--soft);font-weight:600}
 .gap .today{color:var(--ink)}
-.gap .pill{align-self:flex-start;margin-top:auto}
+.gap .pill{align-self:flex-start;margin-top:auto;white-space:normal}
 
 dl.words{margin:0}dl.words dt{font-weight:600;margin-top:12px}dl.words dd{margin:2px 0 0;color:var(--soft)}
 .mark .wm{font:500 1.45rem/1 var(--serif);letter-spacing:-.01em;color:var(--ink)}.mark .wm b{font-weight:700;color:var(--blue-deep)}
@@ -264,7 +269,16 @@ dl.words{margin:0}dl.words dt{font-weight:600;margin-top:12px}dl.words dd{margin
   </div></div>
 
   <div class="band tint"><div class="wrap">
-    <h2>Six gaps, and what ProofLine does about each</h2>
+    <h2>The problems at a glance</h2>
+    <p class="sub">The five problems, what ProofLine does, and whether it works yet.</p>
+    <div class="tblwrap"><table class="glance"><thead><tr><th>Problem</th><th>What ProofLine does</th><th>Ready?</th></tr></thead><tbody>
+<tr><td>People don't know if the rule applies to them</td><td>Asks a few questions and shows the rule, with its source</td><td><span class="pill ok">Yes</span></td></tr>
+<tr><td>Hours are hard to prove</td><td>Tracks hours and writes a letter for you or your boss to use</td><td><span class="pill ok">Yes</span></td></tr>
+<tr><td>Letters are confusing and deadlines get missed</td><td>Explains the letter and finds the deadline, plus gives a 5-step checklist</td><td><span class="pill demo">Checklist works for everyone; explainer needs the AI helper</span></td></tr>
+<tr><td>Listed doctors may not actually see patients</td><td>Records your failed calls and writes a letter asking to see a doctor outside the plan's network</td><td><span class="pill ok">Yes</span></td></tr>
+<tr><td>No one can see which areas lack care</td><td>Would map it by county</td><td><span class="pill todo">Not yet (sample data only)</span></td></tr>
+</tbody></table></div>
+    <h2 style="margin-top:36px">Six gaps, and what ProofLine does about each</h2>
     <p class="sub">Where the system fails people today, and how much of the fix exists so far.</p>
     <div class="gaps">
 <h3 class="gaphead">Problem 1: People lose Medicaid because of paperwork</h3>
@@ -272,7 +286,7 @@ dl.words{margin:0}dl.words dt{font-weight:600;margin-top:12px}dl.words dd{margin
 <div class="gap"><h3>Nobody tells you if the rule applies to you</h3><span class="lbl">What goes wrong</span><p class="today">The work rule has about ten exemptions, and most people do not know which one fits them.</p><span class="lbl">What ProofLine does</span><p>ProofLine asks a few questions, then shows the rule and the page behind each answer.</p><span class="pill ok">Works now</span></div>
 <div class="gap"><h3>Proving your hours is hard</h3><span class="lbl">What goes wrong</span><p class="today">People must show 80 hours a month, often with no simple way to keep track.</p><span class="lbl">What ProofLine does</span><p>ProofLine keeps an hours log and drafts a letter to report hours or ask a boss to sign. It does not send anything to the state.</p><span class="pill ok">Works now</span></div>
 <div class="gap"><h3>Letters are long and deadlines get missed</h3><span class="lbl">What goes wrong</span><p class="today">A notice can be dense, and one missed date can end coverage.</p><span class="lbl">What ProofLine does</span><p>ProofLine explains a letter in plain words and pulls out the deadline. A five-step checklist works for everyone.</p><span class="pill demo">Explainer needs the AI helper</span></div>
-<div class="gap"><h3>Language, reading level and no computer</h3><span class="lbl">What goes wrong</span><p class="today">Many people read little English, or only have a phone.</p><span class="lbl">What ProofLine does</span><p>ProofLine uses plain words, five languages, large text and read aloud. A phone line is the next step.</p><span class="pill todo">Phone line not built</span></div>
+<div class="gap"><h3>Language, reading level and no computer</h3><span class="lbl">What goes wrong</span><p class="today">Many people read little English, or only have a phone.</p><span class="lbl">What ProofLine does</span><p>ProofLine uses plain words, seven languages, large text and read aloud. A phone line is the next step.</p><span class="pill todo">Phone line not built</span></div>
 </div>
 <h3 class="gaphead">Problem 2: People keep Medicaid but cannot see a doctor</h3>
 <div class="gapgrid">
@@ -498,6 +512,7 @@ dl.words{margin:0}dl.words dt{font-weight:600;margin-top:12px}dl.words dd{margin
 <script src="rules.js"></script>
 <script src="translations.js"></script>
 <script src="translations2.js"></script>
+<script src="translations3.js"></script>
 <script src="i18n.js"></script>
 <script src="prompts.js"></script>
 <script src="data.js"></script>
