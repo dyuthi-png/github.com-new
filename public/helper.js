@@ -41,7 +41,7 @@
 
   const css = document.createElement("style");
   css.textContent = `#plh-open{position:fixed;right:16px;bottom:70px;z-index:2147483000;border-radius:30px;box-shadow:0 6px 20px rgba(30,45,60,.25)}
-#plh{position:fixed;right:16px;bottom:16px;z-index:2147483001;width:min(380px,calc(100vw - 24px));height:min(560px,calc(100vh - 32px));display:flex;flex-direction:column;background:#fff;border:2px solid var(--line);border-radius:14px;box-shadow:0 12px 40px rgba(30,45,60,.25);overflow:hidden}
+#plh{position:fixed;right:16px;bottom:64px;z-index:2147483001;width:min(380px,calc(100vw - 24px));height:min(560px,calc(100vh - 76px));display:flex;flex-direction:column;background:#fff;border:2px solid var(--line);border-radius:14px;box-shadow:0 12px 40px rgba(30,45,60,.25);overflow:hidden}
 #plh header{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 14px;background:var(--blue);color:#fff;font-weight:600}
 #plh header button{background:none;border:0;color:#fff;font-size:1.4rem;cursor:pointer;min-width:44px;min-height:44px}
 #plh-log{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:8px;font-size:.95rem}
