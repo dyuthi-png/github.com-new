@@ -365,7 +365,13 @@ dl.words{margin:0}dl.words dt{font-weight:600;margin-top:12px}dl.words dd{margin
     </div>
     <div class="tw" style="margin-top:10px"><table><tbody id="hlog"></tbody></table></div>
     <div class="row" style="margin-top:10px"><button class="btn small ghost" id="huse">Use these hours in my check</button><button class="btn small ghost" id="hclear">Clear</button></div>
-    <p class="note" style="margin:10px 0 0">Saved only in this browser. Paid work, volunteering and a work program all count toward 80.</p></div>
+    <p class="note" style="margin:10px 0 0">Saved only in this browser. Paid work, volunteering and a work program all count toward 80.</p>
+    <h3 style="margin:18px 0 6px">Add proof of your hours</h3>
+    <label for="pfile">Pay stubs or a signed note (photo or PDF)</label>
+    <input type="file" id="pfile" multiple accept="application/pdf,image/jpeg,image/png,image/webp,image/heic">
+    <ul id="plist" class="steps" style="list-style:none;padding:0;margin:10px 0 0"></ul>
+    <p class="note" id="pmsg" role="status" style="margin:8px 0 0"></p>
+    <p class="note" style="margin:8px 0 0">These files stay on this device. ProofLine does not check them or send them anywhere. Attach them yourself when you report your hours.</p></div>
 </div></details>
 </section>
 
@@ -484,11 +490,11 @@ dl.words{margin:0}dl.words dt{font-weight:600;margin-top:12px}dl.words dd{margin
     <p><b>Losing coverage to paperwork.</b> Arkansas tried a work requirement in 2018 and about 18,000 adults lost coverage, many because they did not know about it or could not report their hours (Sommers and others, 2020).</p>
     <p><b>Keeping coverage but not getting care.</b> A federal inspector general review found that many behavioral health providers listed by plans were not active: 55% in Medicare Advantage and 28% in Medicaid managed care (HHS Office of Inspector General, 2025). A name on a list is not always a real appointment.</p></div>
   <div class="card"><h3>What works today and what does not</h3><ul class="steps">
-    <li><b>Works:</b> the coverage check and the rules behind it, the hours log, the call log, and the letter tools.</li>
+    <li><b>Works:</b> the coverage check and the rules behind it, the hours log, saving proof files on your device, the call log, and the letter tools.</li>
     <li><b>Simulated:</b> the calling assistant. No real calls are placed.</li>
     <li><b>Made up:</b> the county map data.</li>
     <li><b>Not built yet:</b> a phone line, real calls to clinics, a real public map.</li></ul>
-    <p class="note" style="margin-top:10px">Your hours and calls stay in this browser. Text you send to the AI tools has Social Security-style numbers removed first.</p></div>
+    <p class="note" style="margin-top:10px">Your hours, calls and proof files stay in this browser. Text you send to the AI tools has Social Security-style numbers removed first.</p></div>
   <div class="card"><h3>How the check decides</h3>
     <p>The AI only turns your words into a list of facts. A rules checker built from the federal rule makes the decision, so the AI cannot invent an exemption. Each answer shows the rule and the page. If a fact is missing, it asks you. A person confirms before anyone relies on the result.</p>
     <p class="note" id="testline"></p>

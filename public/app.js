@@ -214,6 +214,41 @@
   $("huse").addEventListener("click", () => { ["hoursWork", "hoursService", "hoursProgram"].forEach((k) => { facts[k] = hlog.filter((e) => e.t === k).reduce((a, b) => a + b.h, 0); }); run(); });
   drawHours();
 
+  // proof files: kept in this browser only (IndexedDB), never uploaded
+  const OK_TYPES = ["application/pdf", "image/jpeg", "image/png", "image/webp", "image/heic"];
+  let pdb = null, pmem = [], urls = [];
+  const openDb = () => new Promise((res) => {
+    try { const r = indexedDB.open("pl-proof", 1);
+      r.onupgradeneeded = () => r.result.createObjectStore("files", { keyPath: "id", autoIncrement: true });
+      r.onsuccess = () => res(r.result); r.onerror = () => res(null);
+    } catch (e) { res(null); }
+  });
+  const tx = (mode, fn) => new Promise((res, rej) => { const t = pdb.transaction("files", mode); const q = fn(t.objectStore("files")); t.oncomplete = () => res(q.result); t.onerror = t.onabort = () => rej(t.error); });
+  async function drawHourFiles() {
+    const files = pdb ? await tx("readonly", (s) => s.getAll()) : pmem;
+    urls.forEach((u) => URL.revokeObjectURL(u)); urls = [];
+    const list = $("plist"); list.textContent = "";
+    files.forEach((f) => {
+      const li = document.createElement("li"); li.className = "row"; li.style.marginBottom = "6px";
+      const a = el("a", "View", "btn small ghost"); const u = URL.createObjectURL(f.blob); urls.push(u); a.href = u; a.target = "_blank"; a.rel = "noopener";
+      const b = el("button", "Remove", "btn small ghost"); b.setAttribute("aria-label", "Remove " + f.name);
+      b.addEventListener("click", async () => { if (pdb) await tx("readwrite", (s) => s.delete(f.id)); else pmem = pmem.filter((x) => x !== f); $("pmsg").textContent = ""; drawHourFiles(); });
+      const n = el("span", f.name, "no-tr"); n.style.overflowWrap = "anywhere";
+      li.appendChild(n); li.appendChild(a); li.appendChild(b); list.appendChild(li);
+    });
+  }
+  $("pfile").addEventListener("change", async () => {
+    let msg = "Saved on this device.";
+    for (const file of Array.from($("pfile").files)) {
+      if (OK_TYPES.indexOf(file.type) < 0 || file.size > 10 * 1024 * 1024) { msg = "Please choose a photo or PDF smaller than 10 MB."; continue; }
+      const rec = { name: file.name, blob: file };
+      try { if (pdb) await tx("readwrite", (s) => s.add(rec)); else pmem.push(rec); }
+      catch (e) { msg = "This browser could not save the file."; }
+    }
+    $("pfile").value = ""; $("pmsg").textContent = msg; drawHourFiles();
+  });
+  openDb().then((d) => { pdb = d; drawHourFiles(); });
+
   // ======================= EXPLAIN A LETTER =======================
   const EXAMPLE = "NOTICE OF ACTION. Dear Member: We have not received the information we asked for about your community engagement hours. Your Medicaid coverage will end on February 28, 2027 unless we receive proof of your hours or proof that you qualify for an exemption. Send documents to the address above or call member services. If you disagree with this decision you may ask for a fair hearing within 90 days of the date of this notice.";
   const RECORDED = { kind: "coverage_ending", urgency: "urgent", summary: "Medicaid says it has not received proof of your work hours. Your coverage will end on February 28, 2027 unless you send proof of your hours or proof that you are exempt.", deadline: "February 28, 2027", deadlineQuote: "February 28, 2027", whatToDo: ["Write February 28, 2027 on a calendar now.", "Gather proof of your hours, such as pay stubs or a signed note from a volunteer coordinator. Or gather proof that you are exempt.", "Send the documents to the address on the letter, or call member services and ask how to send them.", "Keep a copy of everything and write down the date you sent it."], whatTheyWant: ["Proof of your community engagement hours", "Or proof that you qualify for an exemption"], canAppeal: true, askTheOffice: ["Will my coverage continue if I ask for a fair hearing?", "Can you confirm in writing that you received my documents?"] };
