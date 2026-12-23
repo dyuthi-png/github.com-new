@@ -10,5 +10,6 @@ const post = (b) => handler({ httpMethod: "POST", headers: { "x-nf-client-connec
   assert.strictEqual(r.statusCode, 200); assert(!sent.opt.body.includes("123-45-6789")); assert(!r.body.includes("test-key-xyz"));
   assert.strictEqual(JSON.parse(sent.opt.body).max_tokens, 900);
   assert.strictEqual((await handler({ httpMethod: "POST", headers: {}, body: "x".repeat(21000) })).statusCode, 413);
+  assert.strictEqual((await post({ task: "chat", fields: { text: "hi 123-45-6789", history: "", lang: "Spanish" } })).statusCode, 200); assert(!sent.opt.body.includes("123-45-6789"));
   console.log("api tests pass");
 })().catch((e) => { console.error(e); process.exit(1); });

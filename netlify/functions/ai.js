@@ -2,6 +2,7 @@
 // so this server cannot be used as a free general-purpose proxy for the API key.
 const P = require("../../public/prompts.js");
 const MODEL = process.env.PROOFLINE_MODEL || "claude-sonnet-5-5";
+const CHAT_MODEL = process.env.PROOFLINE_CHAT_MODEL || "claude-haiku-5-5"; // cheaper, quick replies
 const hits = new Map(); // best-effort, per warm instance: 20 requests per 10 minutes per IP
 const json = (code, body) => ({ statusCode: code, headers: { "content-type": "application/json", "cache-control": "no-store" }, body: JSON.stringify(body) });
 
@@ -19,10 +20,10 @@ exports.handler = async (event) => {
   if (!Object.prototype.hasOwnProperty.call(P.TASKS, task)) return json(400, { error: "unknown task" });
   let prompt; try { prompt = P.build(task, fields); } catch (e) { return json(400, { error: "bad fields" }); }
   try {
-    const r = await fetch("https://api.anthropic.com/v1/messages", {
+    const r = await fetch((process.env.ANTHROPIC_BASE_URL || "https://api.anthropic.com") + "/v1/messages", {
       method: "POST",
       headers: { "content-type": "application/json", "x-api-key": process.env.ANTHROPIC_API_KEY, "anthropic-version": "2023-06-01" },
-      body: JSON.stringify({ model: MODEL, max_tokens: P.TASKS[task], system: "You are the language helper inside ProofLine, a guide for people on Medicaid. You never decide eligibility and never give legal advice. Follow the task exactly.", messages: [{ role: "user", content: prompt }] })
+      body: JSON.stringify({ model: task === "chat" ? CHAT_MODEL : MODEL, max_tokens: P.TASKS[task], system: "You are the language helper inside ProofLine, a guide for people on Medicaid. You never decide eligibility and never give legal advice. Follow the task exactly.", messages: [{ role: "user", content: prompt }] })
     });
     if (!r.ok) return json(502, { error: "upstream " + r.status }); // nothing from the request is logged
     const j = await r.json();
